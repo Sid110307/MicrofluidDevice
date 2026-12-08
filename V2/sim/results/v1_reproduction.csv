@@ -1,0 +1,70 @@
+quantity,original_V1,adapted_code_V1,identical
+total sweat-path volume,44.9904,44.9904,True
+dead volume to first electrode contact,35.8454,35.8454,True
+skin-open (gland-capturing) area,1.19937,1.19937,True
+"groove resistance (FEM half-disc, 8.33 mm)",8.95325e+10,8.95325e+10,True
+inner channel resistance incl. Dagan end correction,2.54998e+09,2.54998e+09,True
+connector resistance,2.15293e+11,2.15293e+11,True
+40 units in parallel,2.30206e+09,2.30206e+09,True
+half-disc fRe (FEM),15.7668,15.7668,True
+half-disc Taylor coefficient kappa (Pe=Ua/D),0.0153014,0.0153014,True
+max network back-pressure at 1.5 uL/min,0.133338,0.133338,True
+"capillary-only groove fill time (60/80 deg), ODE vs Washburn",41 ms vs 37 ms,41 ms vs 37 ms,True
+"groove capillary pressure (theta_r=60, theta_s=80)",488.438,488.438,True
+"groove capillary pressure range over theta_r 30-90, theta_s 60-100",-88 .. 947,-88 .. 947,True
+"burst pressure, inner-channel exit top edge (beta=54.5 deg)",331.755,331.755,True
+viscous / capillary pressure ratio at 1.5 uL/min,0.000272989,0.000272989,True
+"total captured sweat flow (baseline 1 nL/min/gland, 150/cm2)",0.179906,0.179906,True
+time to fill channels (baseline),116.735,116.735,True
+time to first electrode contact (baseline),199.245,199.245,True
+time to full reservoir (baseline),250.077,250.077,True
+"time to first electrode contact, full sweep",24 .. 5977,24 .. 5977,True
+"evaporation through D0.5 mm lid vent (33 C, 50% RH)",0.00801771,0.00801771,True
+sealed (unvented) device: sweat admitted before gland stall,1.14666,1.14666,True
+captured gland fraction (centre in open strip),0.181625,0.181625,True
+age of first sample reaching electrodes (baseline),126.226,126.226,True
+"sensor t90 to a [Na+] step, baseline 0.18 uL/min (vent overflow)",433.762,433.762,True
+"sensor t50 to a [Na+] step, baseline 0.18 uL/min",206.976,206.976,True
+"sensor t90, 1.5 uL/min",45.2241,45.2241,True
+"sensor t90, 0.006 uL/min",13774.7,13774.7,True
+tanks-in-series equivalent N (baseline),2.63651,2.63651,True
+Nernst slope at 33 C,60.7467,60.7467,True
+apparent slope vs log[Na+] 10-100 mM (Davies),56.8555,56.8555,True
+"K+ interference at 10 mM Na+, 6 mM K+, logK=-2.5",0.0196336,0.0196336,True
+"3-sigma detectable change, sigma_E=0.2 mV",2.30034,2.30034,True
+MC: fraction of samples with non-wicking groove (Pcap<0),0.0135,0.0135,True
+MC t_first 5/50/95 %,43 / 297 / 3622,43 / 297 / 3622,True
+MC t90 5/50/95 %,88 / 676 / 8411,88 / 676 / 8411,True
+check: CAD vs analytic: reservoir volume,True,True,True
+check: CAD vs analytic: electrode recess volume,True,True,True
+"check: CAD vs analytic: groove volume (each, net of support pad)",True,True,True
+check: CAD vs analytic: inner channel volume (each),True,True,True
+check: CAD vs analytic: connector volume,True,True,True
+check: CAD vs analytic: skin-open area [mm2],True,True,True
+check: FEM circle K vs Hagen-Poiseuille pi/8,True,True,True
+check: FEM half-disc K vs exact series,True,True,True
+check: FEM half-disc fRe vs Shah&London 15.767,True,True,True
+check: FEM circle Taylor kappa vs 1/48,True,True,True
+check: network mass balance (baseline),True,True,True
+"check: network mass balance (max (5 nL/min, 250/cm2))",True,True,True
+check: network regular groove p_max vs analytic distributed inflow,True,True,True
+check: axisymmetric Stokes pore vs Dagan (L/a=1.00),True,True,True
+check: axisymmetric Stokes pore vs Dagan (L/a=5.98),True,True,True
+"check: Washburn: ODE (inertia + Sampson entrance) -> Lucas-Washburn, t=10 s",True,True,True
+check: 2D reservoir Na mass conservation (Q=0.006 uL/min),True,True,True
+check: 2D reservoir Na mass conservation (Q=0.012 uL/min),True,True,True
+check: 2D reservoir Na mass conservation (Q=0.025 uL/min),True,True,True
+check: 2D reservoir Na mass conservation (Q=0.05 uL/min),True,True,True
+check: 2D reservoir Na mass conservation (Q=0.1 uL/min),True,True,True
+check: 2D reservoir Na mass conservation (Q=0.18 uL/min),True,True,True
+check: 2D reservoir Na mass conservation (Q=0.35 uL/min),True,True,True
+check: 2D reservoir Na mass conservation (Q=0.7 uL/min),True,True,True
+check: 2D reservoir Na mass conservation (Q=1.5 uL/min),True,True,True
+"check: 2D (r,z) vs 1D Taylor-averaged reservoir t50 (0.18 uL/min)",True,True,True
+"check: chain outlet mean residence time = V_chain/Q (0.18 uL/min, 2D vent)",True,True,True
+check: low-Pe limit (0.006 uL/min): 2D chain t50 vs 3 CSTRs in series,True,True,True
+check: groove distributed-inflow model mean residence time vs analytic tau_g (D->0),True,True,True
+check: 2D fill-and-displace: fill end time vs V_total/Q,True,True,True
+check: 2D fill-and-displace: tracer mass conservation,True,True,True
+check: Nernst slope at 33 C,True,True,True
+"check: Davies gamma at 0.1 M, 25 C vs NaCl mean activity coeff. 0.778",True,True,True

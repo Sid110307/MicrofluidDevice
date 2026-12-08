@@ -1,0 +1,169 @@
+{
+ "fps": 30,
+ "n_frames": 1155,
+ "na0": 50.0,
+ "na1": 80.0,
+ "t_step": 120.0,
+ "Q_uL_min": 0.48149850000000005,
+ "Q_unit": 0.030093656250000003,
+ "t_grooves": 66.66666666666717,
+ "t_channels": 73.8683997632966,
+ "t_contact": 85.61270795213181,
+ "t_full": 93.87042464740578,
+ "t_vent": 94.32490294962027,
+ "t_end": 420.0,
+ "V_total": 45.19846866208864,
+ "V_dead": 41.222390459889056,
+ "V_channels": 35.56752368342743,
+ "V_groove": 2.0062437500000003,
+ "V_inner": 0.21672648021421395,
+ "V_vent": 0.21883062079881793,
+ "capture": 0.485829,
+ "step_cross": {
+  "0.1": 27.765735127991753,
+  "0.5": 72.32301588314921,
+  "0.9": 180.16418231327418
+ },
+ "step_csv": {
+  "t10": 27.7657,
+  "t50": 72.323,
+  "t90": 180.164
+ },
+ "key_numbers": {
+  "total sweat-path volume": "45.1985",
+  "dead volume to first electrode contact": "41.2224",
+  "skin-open (gland-capturing) area": "3.20999",
+  "groove resistance, tip to via (FEM rectangles, shares of unit flow)": "8.26421e+10",
+  "via resistance incl. Dagan end correction": "7.22403e+08",
+  "16 units in parallel": "5.21028e+09",
+  "branch rectangle fRe (FEM)": "19.5119",
+  "branch rectangle Taylor coefficient kappa (Pe=U d/D)": "0.0288696",
+  "max network back-pressure at max sweat rate (5 nL/min, 250/cm2)": "0.240096",
+  "capillary-only groove fill time (60/80 deg), ODE vs Washburn": "120 ms vs 116 ms",
+  "groove capillary pressure (theta_r=60, theta_s=80)": "595.011",
+  "groove capillary pressure range over theta_r 30-90, theta_s 60-100": "-122 .. 1170",
+  "burst pressure, via exit into chamber floor (beta=90 deg)": "513.2",
+  "viscous / capillary pressure ratio at max sweat rate": "0.000403516",
+  "lowest groove capillary pressure over resin 40-95 deg (skin 80 deg)": "39.0248",
+  "resin contact angle above which the grooves stop wicking (skin 80 deg)": "97.5",
+  "largest pressure the glands must supply, resin 40-95 deg (lid = resin)": "592.593",
+  "total captured sweat flow (baseline 1 nL/min/gland, 150/cm2)": "0.481499",
+  "time to fill channels (baseline)": "73.8684",
+  "time to first electrode contact (baseline)": "85.6127",
+  "time to full reservoir (baseline)": "93.8704",
+  "time to first electrode contact, full sweep": "10 .. 2568",
+  "evaporation through D0.57 mm lid vent (33 C, 50% RH)": "0.00872736",
+  "sealed (unvented) device: sweat admitted before gland stall": "1.15197",
+  "captured gland fraction (centre in open strip)": "0.485829",
+  "age of first sample reaching electrodes (baseline)": "48.2476",
+  "sensor t90 to a [Na+] step, baseline 0.4815 uL/min (vent overflow)": "180.164",
+  "sensor t50 to a [Na+] step, baseline 0.4815 uL/min": "72.323",
+  "sensor t90, 4.012 uL/min": "21.6046",
+  "sensor t90, 0.01605 uL/min": "5543.87",
+  "tanks-in-series equivalent N (baseline)": "1.77351",
+  "Nernst slope at 33 C": "60.7467",
+  "apparent slope vs log[Na+] 10-100 mM (Davies)": "56.8555",
+  "K+ interference at 10 mM Na+, 6 mM K+, logK=-2.5": "0.0196336",
+  "3-sigma detectable change, sigma_E=0.2 mV": "2.30034",
+  "MC: fraction of samples with non-wicking groove (Pcap<0)": "0.0165",
+  "MC t_first 5/50/95 %": "16 / 113 / 1067",
+  "MC t90 5/50/95 %": "34 / 236 / 2299"
+ },
+ "n_stream": 3,
+ "n_paths": 15,
+ "knots": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   4.0,
+   0.0
+  ],
+  [
+   9.5,
+   8.0
+  ],
+  [
+   16.5,
+   67.0
+  ],
+  [
+   20.0,
+   76.5
+  ],
+  [
+   26.0,
+   95.0
+  ],
+  [
+   28.5,
+   120.0
+  ],
+  [
+   34.0,
+   420.0
+  ],
+  [
+   38.5,
+   420.0
+  ]
+ ],
+ "theta_c": 2.8125,
+ "section_r": [
+  9.3,
+  10.6,
+  11.9
+ ],
+ "bridge_volume": 0.0027545640819054136,
+ "theta_skin": 80.0,
+ "inset": 0.003,
+ "raster": {
+  "H": 0.023625,
+  "HC": 0.03,
+  "HG": 0.025,
+  "ext_g": 14.2
+ },
+ "n_rec": 6,
+ "z_floor_model": 0.8,
+ "pad_R": 5.0,
+ "geom": {
+  "R_dev": 15.0,
+  "t_dev": 1.0,
+  "fillet": 0.5,
+  "n_ch": 16,
+  "w_g": 0.567,
+  "d_g": 0.1,
+  "r0": 2.0,
+  "r1": 3.95,
+  "r2": 7.85,
+  "r_out": 14.0,
+  "r_v": 3.1,
+  "via_r": 0.23625000000000002,
+  "via_exit_r": 0.42525,
+  "via_exit_h": 0.15000000000000002,
+  "R_res": 3.75,
+  "h_res": 0.2,
+  "R_el": 2.25,
+  "h_el": 0.05,
+  "rib": 0.9450000000000001,
+  "vent_r": 0.2835,
+  "vent_L": 0.6,
+  "vent_exit_r": 0.47250000000000003,
+  "vent_exit_h": 0.15000000000000002,
+  "L_groove": 11.673126317094363,
+  "lid_R": 6.0,
+  "lid_t": 0.8,
+  "peg_r": 0.307125,
+  "peg_L": 0.3,
+  "peg_pos": 4.6,
+  "peg_ang": 11.25,
+  "peg_hole_r": 0.401625,
+  "peg_hole_d": 0.6,
+  "plate_grow": 0.189,
+  "plate_depth": 0.15,
+  "wire_r": 0.212625,
+  "wire_pos": 1.4,
+  "pixel": 0.04725
+ }
+}

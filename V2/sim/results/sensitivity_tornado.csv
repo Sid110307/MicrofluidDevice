@@ -1,0 +1,97 @@
+parameter,label,low,high,base_value,output,base,at_low,at_high
+theta_r,resin contact angle [deg],30,90,60,Q_uL_min,0.481499,0.481499,0.481499
+theta_r,resin contact angle [deg],30,90,60,t_first_min,87.1931,87.1931,87.1931
+theta_r,resin contact angle [deg],30,90,60,t_full_min,95.6033,95.6033,95.6033
+theta_r,resin contact angle [deg],30,90,60,t90_min,183.414,183.414,183.414
+theta_r,resin contact angle [deg],30,90,60,R_unit_Pa_per_uLmin,1.38941,1.38941,1.38941
+theta_r,resin contact angle [deg],30,90,60,Pcap_groove_Pa,595.011,941.605,121.554
+theta_r,resin contact angle [deg],30,90,60,Pburst_Pa,513.2,296.296,592.593
+theta_r,resin contact angle [deg],30,90,60,Na_bias_pct,1.846,1.846,1.846
+theta_s,skin contact angle [deg],60,100,80,Q_uL_min,0.481499,0.481499,0.481499
+theta_s,skin contact angle [deg],60,100,80,t_first_min,87.1931,87.1931,87.1931
+theta_s,skin contact angle [deg],60,100,80,t_full_min,95.6033,95.6033,95.6033
+theta_s,skin contact angle [deg],60,100,80,t90_min,183.414,183.414,183.414
+theta_s,skin contact angle [deg],60,100,80,R_unit_Pa_per_uLmin,1.38941,1.38941,1.38941
+theta_s,skin contact angle [deg],60,100,80,Pcap_groove_Pa,595.011,823.457,351.903
+theta_s,skin contact angle [deg],60,100,80,Pburst_Pa,513.2,513.2,513.2
+theta_s,skin contact angle [deg],60,100,80,Na_bias_pct,1.846,1.846,1.846
+dens,gland density [/cm2],50,250,150,Q_uL_min,0.481499,0.1605,0.802497
+dens,gland density [/cm2],50,250,150,t_first_min,87.1931,271.607,51.9324
+dens,gland density [/cm2],50,250,150,t_full_min,95.6033,297.805,56.9415
+dens,gland density [/cm2],50,250,150,t90_min,183.414,577.667,108.878
+dens,gland density [/cm2],50,250,150,R_unit_Pa_per_uLmin,1.38941,1.38941,1.38941
+dens,gland density [/cm2],50,250,150,Pcap_groove_Pa,595.011,595.011,595.011
+dens,gland density [/cm2],50,250,150,Pburst_Pa,513.2,513.2,513.2
+dens,gland density [/cm2],50,250,150,Na_bias_pct,1.846,5.75031,1.09948
+q_gland,per-gland rate [nL/min],0.1,5,1,Q_uL_min,0.481499,0.0481499,2.40749
+q_gland,per-gland rate [nL/min],0.1,5,1,t_first_min,87.1931,1045.66,17.1848
+q_gland,per-gland rate [nL/min],0.1,5,1,t_full_min,95.6033,1146.51,18.8424
+q_gland,per-gland rate [nL/min],0.1,5,1,t90_min,183.414,2249.59,35.9938
+q_gland,per-gland rate [nL/min],0.1,5,1,R_unit_Pa_per_uLmin,1.38941,1.38941,1.38941
+q_gland,per-gland rate [nL/min],0.1,5,1,Pcap_groove_Pa,595.011,595.011,595.011
+q_gland,per-gland rate [nL/min],0.1,5,1,Pburst_Pa,513.2,513.2,513.2
+q_gland,per-gland rate [nL/min],0.1,5,1,Na_bias_pct,1.846,22.138,0.363827
+mu,viscosity [Pa s],0.00068,0.00083,0.00075,Q_uL_min,0.481499,0.481499,0.481499
+mu,viscosity [Pa s],0.00068,0.00083,0.00075,t_first_min,87.1931,87.1931,87.1931
+mu,viscosity [Pa s],0.00068,0.00083,0.00075,t_full_min,95.6033,95.6033,95.6033
+mu,viscosity [Pa s],0.00068,0.00083,0.00075,t90_min,183.414,183.414,183.414
+mu,viscosity [Pa s],0.00068,0.00083,0.00075,R_unit_Pa_per_uLmin,1.38941,1.25973,1.53761
+mu,viscosity [Pa s],0.00068,0.00083,0.00075,Pcap_groove_Pa,595.011,595.011,595.011
+mu,viscosity [Pa s],0.00068,0.00083,0.00075,Pburst_Pa,513.2,513.2,513.2
+mu,viscosity [Pa s],0.00068,0.00083,0.00075,Na_bias_pct,1.846,1.846,1.846
+gamma,surface tension [N/m],0.06,0.072,0.07,Q_uL_min,0.481499,0.481499,0.481499
+gamma,surface tension [N/m],0.06,0.072,0.07,t_first_min,87.1931,87.1931,87.1931
+gamma,surface tension [N/m],0.06,0.072,0.07,t_full_min,95.6033,95.6033,95.6033
+gamma,surface tension [N/m],0.06,0.072,0.07,t90_min,183.414,183.414,183.414
+gamma,surface tension [N/m],0.06,0.072,0.07,R_unit_Pa_per_uLmin,1.38941,1.38941,1.38941
+gamma,surface tension [N/m],0.06,0.072,0.07,Pcap_groove_Pa,595.011,510.009,612.011
+gamma,surface tension [N/m],0.06,0.072,0.07,Pburst_Pa,513.2,439.886,527.863
+gamma,surface tension [N/m],0.06,0.072,0.07,Na_bias_pct,1.846,1.846,1.846
+dch,channel wall offset [mm] (+-25 um),-0.025,0.025,0,Q_uL_min,0.481499,0.440419,0.522237
+dch,channel wall offset [mm] (+-25 um),-0.025,0.025,0,t_first_min,87.1931,70.9353,103.582
+dch,channel wall offset [mm] (+-25 um),-0.025,0.025,0,t_full_min,95.6033,80.1457,111.325
+dch,channel wall offset [mm] (+-25 um),-0.025,0.025,0,t90_min,183.414,146.751,220.829
+dch,channel wall offset [mm] (+-25 um),-0.025,0.025,0,R_unit_Pa_per_uLmin,1.38941,3.52165,0.668426
+dch,channel wall offset [mm] (+-25 um),-0.025,0.025,0,Pcap_groove_Pa,595.011,764.135,490.695
+dch,channel wall offset [mm] (+-25 um),-0.025,0.025,0,Pburst_Pa,513.2,573.934,464.09
+dch,channel wall offset [mm] (+-25 um),-0.025,0.025,0,Na_bias_pct,1.846,2.02167,1.69955
+dres,reservoir/chamber depth offset [mm] (+-25 um),-0.025,0.025,0,Q_uL_min,0.481499,0.481499,0.481499
+dres,reservoir/chamber depth offset [mm] (+-25 um),-0.025,0.025,0,t_first_min,87.1931,85.698,88.6883
+dres,reservoir/chamber depth offset [mm] (+-25 um),-0.025,0.025,0,t_full_min,95.6033,93.2671,97.9394
+dres,reservoir/chamber depth offset [mm] (+-25 um),-0.025,0.025,0,t90_min,183.414,180.872,186.052
+dres,reservoir/chamber depth offset [mm] (+-25 um),-0.025,0.025,0,R_unit_Pa_per_uLmin,1.38941,1.38941,1.38941
+dres,reservoir/chamber depth offset [mm] (+-25 um),-0.025,0.025,0,Pcap_groove_Pa,595.011,595.011,595.011
+dres,reservoir/chamber depth offset [mm] (+-25 um),-0.025,0.025,0,Pburst_Pa,513.2,513.2,513.2
+dres,reservoir/chamber depth offset [mm] (+-25 um),-0.025,0.025,0,Na_bias_pct,1.846,1.846,1.846
+D,Na diffusivity [m2/s],1.33e-09,1.9e-09,1.33e-09,Q_uL_min,0.481499,0.481499,0.481499
+D,Na diffusivity [m2/s],1.33e-09,1.9e-09,1.33e-09,t_first_min,87.1931,87.1931,87.1931
+D,Na diffusivity [m2/s],1.33e-09,1.9e-09,1.33e-09,t_full_min,95.6033,95.6033,95.6033
+D,Na diffusivity [m2/s],1.33e-09,1.9e-09,1.33e-09,t90_min,183.414,183.414,183.982
+D,Na diffusivity [m2/s],1.33e-09,1.9e-09,1.33e-09,R_unit_Pa_per_uLmin,1.38941,1.38941,1.38941
+D,Na diffusivity [m2/s],1.33e-09,1.9e-09,1.33e-09,Pcap_groove_Pa,595.011,595.011,595.011
+D,Na diffusivity [m2/s],1.33e-09,1.9e-09,1.33e-09,Pburst_Pa,513.2,513.2,513.2
+D,Na diffusivity [m2/s],1.33e-09,1.9e-09,1.33e-09,Na_bias_pct,1.846,1.846,1.846
+skin_delta,skin intrusion [mm],0,0.05,0,Q_uL_min,0.481499,0.481499,0.481499
+skin_delta,skin intrusion [mm],0,0.05,0,t_first_min,87.1931,87.1931,64.4205
+skin_delta,skin intrusion [mm],0,0.05,0,t_full_min,95.6033,95.6033,72.8307
+skin_delta,skin intrusion [mm],0,0.05,0,t90_min,183.414,183.414,131.821
+skin_delta,skin intrusion [mm],0,0.05,0,R_unit_Pa_per_uLmin,1.38941,1.38941,4.81478
+skin_delta,skin intrusion [mm],0,0.05,0,Pcap_groove_Pa,595.011,595.011,899.058
+skin_delta,skin intrusion [mm],0,0.05,0,Pburst_Pa,513.2,513.2,513.2
+skin_delta,skin intrusion [mm],0,0.05,0,Na_bias_pct,1.846,1.846,1.846
+open_factor,pore-capture margin [-],0.83,1.17,1,Q_uL_min,0.481499,0.399644,0.563353
+open_factor,pore-capture margin [-],0.83,1.17,1,t_first_min,87.1931,105.451,74.3247
+open_factor,pore-capture margin [-],0.83,1.17,1,t_full_min,95.6033,115.622,81.4936
+open_factor,pore-capture margin [-],0.83,1.17,1,t90_min,183.414,222.171,156.159
+open_factor,pore-capture margin [-],0.83,1.17,1,R_unit_Pa_per_uLmin,1.38941,1.38941,1.38941
+open_factor,pore-capture margin [-],0.83,1.17,1,Pcap_groove_Pa,595.011,595.011,595.011
+open_factor,pore-capture margin [-],0.83,1.17,1,Pburst_Pa,513.2,513.2,513.2
+open_factor,pore-capture margin [-],0.83,1.17,1,Na_bias_pct,1.846,2.23254,1.57356
+E_evap,vent evaporation [uL/min],0,0.02,0.00872736,Q_uL_min,0.481499,0.481499,0.481499
+E_evap,vent evaporation [uL/min],0,0.02,0.00872736,t_first_min,87.1931,85.6127,89.3229
+E_evap,vent evaporation [uL/min],0,0.02,0.00872736,t_full_min,95.6033,93.8704,97.9385
+E_evap,vent evaporation [uL/min],0,0.02,0.00872736,t90_min,183.414,180.064,187.93
+E_evap,vent evaporation [uL/min],0,0.02,0.00872736,R_unit_Pa_per_uLmin,1.38941,1.38941,1.38941
+E_evap,vent evaporation [uL/min],0,0.02,0.00872736,Pcap_groove_Pa,595.011,595.011,595.011
+E_evap,vent evaporation [uL/min],0,0.02,0.00872736,Pburst_Pa,513.2,513.2,513.2
+E_evap,vent evaporation [uL/min],0,0.02,0.00872736,Na_bias_pct,1.846,0,4.33371

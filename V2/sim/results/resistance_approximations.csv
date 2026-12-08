@@ -1,0 +1,7 @@
+method,R_per_m_Pa_s_m4,ratio_to_exact
+FEM rectangle 0.567 x 0.1 (exact),1.7858e+13,1
+series solution rectangle,1.7858e+13,1
+parallel plates (side walls ignored),1.5873e+13,0.888845
+"fRe=16 with rectangle A, Dh",1.46438e+13,0.820012
+circle of equal area,5.8632e+12,0.328323
+circle of equal Dh,3.6574e+13,2.04804

@@ -1,0 +1,8 @@
+quantity,analytic,CAD,rel_diff
+chamber volume,8.83573,8.83573,-4.44089e-16
+electrode recess volume,0.795216,0.795216,-1.11022e-15
+groove volume (per unit),2.00624,2.00611,6.79977e-05
+via volume (each),0.216726,0.216726,1.33227e-15
+skin-open area [mm2],320.999,320.977,6.79977e-05
+lid vent volume,0.218831,0.218831,-5.55112e-16
+fluid-domain STEP volume (gmsh) vs FreeCAD,45.4151,45.4151,-8.80518e-13

@@ -1,0 +1,28 @@
+quantity,unit,v1,v2_first,v2,SL1_over_V1,SL1_over_first_V2,note
+skin-open (gland-capturing) area,mm2,119.9,268.7,321,2.676,1.195,
+share of the skin contact disc that is open groove,%,18.16,40.67,48.6,2.676,1.195,
+"glands captured (pore centre over a groove, Monte Carlo)",%,18.16,40.54,48.58,2.675,1.199,
+"captured sweat flow at baseline (1 nL/min/gland, 150/cm2)",uL/min,0.1799,0.403,0.4815,2.676,1.195,
+volume to fill before the electrode is wetted,uL,35.85,33.87,41.22,1.15,1.217,
+total sweat-path volume,uL,44.99,37.84,45.2,1.005,1.194,
+time to first electrode contact (baseline),min,199.2,84.04,85.61,0.4297,1.019,
+time to full chamber (baseline),min,250.1,93.91,93.87,0.3754,0.9996,
+"sensor t50 to a sodium step (baseline, 2D chamber model)",min,207,72.05,72.32,0.3494,1.004,
+"sensor t90 to a sodium step (baseline, 2D chamber model)",min,433.8,180,180.2,0.4154,1.001,
+"groove capillary pressure, resin 60 deg / skin 80 deg",Pa,488.4,627.1,595,1.218,0.9488,
+"lowest groove capillary pressure, resin 40-95 / skin 80 deg",Pa,18.71,25.68,39.02,2.085,1.52,positive = grooves wick by themselves for any resin up to 95 deg
+resin angle above which the grooves stop wicking (skin 80 deg),deg,96.5,96.5,97.5,1.01,1.01,
+"lowest groove capillary pressure, resin 30-90 / skin 60-100 deg",Pa,-88.44,-121.6,-121.6,1.374,1,negative = groove does not wick by itself
+contact-angle range where the groove does not wick,% of range,1.599,1.719,1.799,1.125,1.047,
+burst pressure at the channel exit into the chamber,Pa,331.8,692.8,513.2,1.547,0.7407,higher = sweat held back harder at the exit
+"largest pressure the glands must supply, resin 40-95 deg",Pa,689.3,800,592.6,0.8597,0.7407,gland stall pressure 2650 Pa
+max viscous back-pressure at the highest sweat rate,Pa,0.1333,0.2097,0.2401,1.801,1.145,gland secretion pressure ~2.65 kPa
+"Monte Carlo time to first reading, median",min,296.8,110.9,113.1,0.381,1.02,devices that fill at all
+"Monte Carlo sensor t90, median",min,676.4,238.6,236.4,0.3495,0.9909,
+"Monte Carlo time to first reading, 95th percentile",min,3622,1077,1067,0.2947,0.9911,devices that fill at all
+"Monte Carlo sensor t90, 95th percentile",min,8411,2380,2299,0.2733,0.9658,
+Monte Carlo failure: never fills (evaporation >= inflow),% of devices,2.35,0.2,0,0,0,
+Monte Carlo failure: groove does not wick (Pc < 0),% of devices,1.35,1.4,1.65,1.222,1.179,
+Monte Carlo failure: first reading later than 4 h,% of devices,53.7,31.2,31.7,0.5903,1.016,
+Monte Carlo failure: any of the three,% of devices,56.65,32.35,32.85,0.5799,1.015,
+verification checks passed,count,33/33,29/29,36/36,,,first V2 has no CAD of its own any more

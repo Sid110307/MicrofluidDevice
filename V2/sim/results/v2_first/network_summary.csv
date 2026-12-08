@@ -1,0 +1,3 @@
+case,Q_total_uL_min,P_max_Pa,R_eff_Pmax_over_Q_Pa_s_m3,q_inner_regular_uL_min,q_inner_end_grooves_uL_min,mass_balance_error,kirchhoff_residual
+baseline,0.402997,0.0251609,3.74606e+09,0.0201498,0.0201498,-2.13163e-14,8.22752e-27
+"max (5 nL/min, 250/cm2)",3.35831,0.209674,3.74606e+09,0.167915,0.167915,-2.06501e-14,5.56447e-26

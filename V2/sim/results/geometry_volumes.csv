@@ -1,0 +1,6 @@
+element,count,V_unit_uL,V_unit_CAD_uL,V_total_uL,length_mm,A_resin_unit_mm2,A_skin_open_unit_mm2,A_skin_open_total_mm2
+"grooves (rectangular, skin-open), per unit",16,2.00624,2.00611,32.0999,11.6731,27.1391,20.0624,320.999
+"vias (vertical, into chamber floor)",16,0.216726,0.216726,3.46762,0.9,1.33596,0,0
+"chamber (D7.5 x 0.2, in the lid)",1,8.83573,8.83573,8.83573,0.2,30.1812,0,0
+"electrode recess (D4.5 x 0.05, lid ceiling)",1,0.795216,0.795216,0.795216,0.05,16.6112,0,0
+"lid vent (D0.567 x 0.6; outlet, after electrode)",1,0.218831,0.218831,0.218831,0.6,nan,0,0

@@ -1,0 +1,93 @@
+SL1 TEST COUPON - print it first, check it, then adjust the patch
+==================================================================
+The coupon tells you how your resin and exposure reproduce the patch's small features on your Original Prusa SL1,
+before you print the patch. It uses the same over-cure compensation as the patch (it reads the Params sheet of
+cad/MFD_V2.FCStd) and contains one complete groove tree cut out of the patch itself.
+Sizes on the coupon are PRINTED (intended) sizes. 1 px = one SL1 pixel = 0.04725 mm; 1 layer = 0.025 mm.
+coupon_features.csv lists every feature with its intended size, CAD size and position.
+Picture: images/SL1_test_coupon.png.
+
+FILES
+SL1_test_coupon.stl / .3mf / .step   44 x 32 x 1 mm plate (the patch is 1 mm thick too)
+SL1_test_pegkey.stl / .3mf / .step   8 x 5 mm tab with one lid peg (the lid is 0.8 mm thick too)
+build_coupon.py                      rebuilds all of the above from cad/MFD_V2.FCStd (FreeCAD 1.1, see the header)
+
+PRINT (same resin, exposure, wash and cure you will use for the patch; about 15 minutes)
+- Load both files in PrusaSlicer with the Original Prusa SL1 printer profile, layer height 0.025 mm.
+- They are already oriented: flat on the build plate, numbers and grooves facing up (towards the vat, printed last).
+  Do not rotate, scale or hollow them.
+- Supports: OFF. Pad: OFF. Leave "elephant foot compensation" and "absolute correction" at 0: the CAD already
+  widens holes where they meet the build plate and compensates sideways over-cure.
+- Wash, flush and dry as in PRINT_GUIDE.txt. Hold the coupon against a lamp BEFORE the final UV cure (resin left in a
+  hole and then cured stays there for good).
+
+YOU NEED
+A 10x loupe or a phone camera in macro mode, a ruler with 0.5 mm marks (calipers if you have them), a lamp, water with
+food colouring, a glass microscope slide or clear tape, and the electrode wire you will use.
+
+WHAT TO CHECK
+1 Groove matrix (top band). Five blocks labelled with their depth in um: 75, 100, 125, 150, 200 (3, 4, 5, 6, 8 layers).
+  In every block the widths go 6, 7, 8, 10, 12, 14 px from left to right (0.28, 0.33, 0.38, 0.47, 0.57, 0.66 mm).
+  Look   Is each groove open along its whole 5 mm, with no resin bridges or skin in it?
+  Measure  The fifth groove of block 100 is the patch's groove (12 px = 0.567 mm). Photograph it next to the ruler or
+         the neighbouring grooves and estimate its width.
+  Pass   In block 100 every groove from 7 px up is open, and the 12 px groove is 0.52 - 0.61 mm wide.
+  Change - groove narrower than intended by D mm: sideways over-cure is D/2 more than assumed. Raise XYComp by D/2,
+           rounded to whole pixels (e.g. D = 0.09 -> XYComp = 2 * Pixel), or shorten the exposure.
+         - groove wider than intended: lower XYComp (not below 0).
+         - grooves of 8 px or wider closed in block 100: the exposure is far too long; shorten it and print again.
+  Depth needs no calibration: grooves open towards the vat are exactly as deep as the layers left out.
+
+2 Patch tree (middle left). One full collection tree of the patch: trunk, via (the hole near its inner end), two
+  splits, four branches.
+  Look   All junctions open; the via shows light through it.
+  Dye    Press the glass slide or clear tape over the grooves (it plays the skin). Put a drop of dyed water at the open
+         outer end of one branch. It should run along the branch, through both splits and down the via within seconds.
+         Repeat for the other three branches.
+  Pass   Dye reaches the via from all four branch ends.
+  Change A closed junction or via: see 1 and 3. Dye that does not move at all, although the grooves are open: the resin
+         is poorly wetted by water; see "Wetting" in PRINT_GUIDE.txt.
+
+3 Through-holes (middle right). Diameters 7, 8, 9, 10, 11, 12, 14 px (0.33 - 0.66 mm). Row M has the widened mouth on
+  the build-plate face that every hole of the patch and lid has; row S has none.
+  Look   Against the lamp: which holes are open, in each row? Look at the plate-side face with the loupe: do the
+         mouths of row M show a skin or a ridge?
+  Wire   Push the electrode wire through: which is the smallest hole it passes without force?
+  Pass   Row M open from 9 px up (patch: vias 10 px, lid vent 12 px, wire holes 9 px).
+  Change - ViaDiameter and VentDiameter at least 1 px above the smallest open hole of row M.
+         - WireDiameter = the smallest hole the wire passes + 1 px.
+         - row M mouths closed by a skin: raise PlateGrow by 1 - 2 px or PlateDepth by 2 layers.
+         - row S open as well as row M: the mouths are not needed with your settings; leave them (harmless).
+
+4 Ribs (bottom left). Two of the patch's grooves with a resin rib of 3, 4, 5, 6, 8 px (0.14 - 0.38 mm) between them.
+  Look   Is the rib whole, straight and attached along its length, with both grooves open?
+  Pass   Ribs of 4 px (0.19 mm) and more are intact. The patch's thinnest rib is 0.20 mm, where the branches split.
+  Change Ribs of 5 px or more needed: raise RIB_MIN in sim/sweep.py and re-run the sweep; it moves the splits
+         outward (Split1Radius, Split2Radius).
+
+5 Peg holes (bottom middle, open on the BUILD-PLATE side; the numbers are on the top face above them). Blind holes like
+  those in the patch, 0.6 mm deep, with a clearance of 1, 2, 3, 4, 5 px per side around the lid peg.
+  Try    Push the peg of the peg key into each hole from the plate side.
+  Pass   In the 2 px hole (the patch's FitClearance) the peg goes in with light pressure, the key sits flat on the
+         coupon, and it does not wobble.
+  Change - FitClearance = clearance of the tightest hole that passes this test.
+         - peg goes in but the key never sits flat: resin has cured into the hole floor (a hole closed off by later
+           layers does that). Shorten PegLength to 0.2 or deepen PegHoleDepth to 0.7.
+
+6 Direction fan (bottom right). The patch's 12 px groove at 0, 22.5, 45, 67.5 and 90 degrees.
+  Pass   All five open and about equally wide. Slanted grooves come out stepped on an LCD and can be up to 1 px
+         narrower.
+  Change A slanted groove closed while 0 and 90 are open: GrooveWidth + 1 px.
+
+7 Engraved text (right). "05", "10", "20" are engraved 0.05, 0.10, 0.20 mm deep. Note the shallowest readable one
+  (only for labelling later prints; the patch carries no text).
+
+WRITE DOWN
+resin and exposure | 12 px groove width | narrowest open groove in block 100 | smallest open hole, rows M and S |
+smallest hole the wire passes | best peg hole | thinnest whole rib | fan all open? | shallowest readable text
+
+THEN
+Enter the new values in the Params sheet of cad/MFD_V2.FCStd (or in the PARAMS list of cad/build_v2.py and rebuild),
+re-export with cad/export_v2.py, and rebuild the coupon with build_coupon.py if you want to confirm. If you changed
+groove or via sizes, enter them in SL1_DESIGN in sim/config.py too and run sim/run_all.py: it confirms that the grooves
+still wick for resin angles up to 95 degrees.

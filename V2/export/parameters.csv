@@ -1,0 +1,71 @@
+Name,Unit,Expression,Comment,Document
+Pixel,mm,0.04725,Original Prusa SL1 LCD pixel (120.96 mm / 2560),MFD_V2.FCStd
+Layer,mm,0.025,print layer height,MFD_V2.FCStd
+XYComp,mm,Pixel,"sideways over-cure per side: added to every cavity, taken off every peg (test coupon)",MFD_V2.FCStd
+FitClearance,mm,2 * Pixel,printed gap per side between a lid peg and its hole in the patch (test coupon),MFD_V2.FCStd
+PlateGrow,mm,4 * Pixel,extra widening per side where a hole reaches the face printed on the build plate,MFD_V2.FCStd
+PlateDepth,mm,6 * Layer,depth of that widening (the over-exposed first layers),MFD_V2.FCStd
+Eps,mm,0.05,cutting tools run this far past the faces they open,MFD_V2.FCStd
+DevRadius,mm,15,device radius (diameter 30),MFD_V2.FCStd
+DevThick,mm,1,"device thickness; skin face z = 0, top face z = DevThick",MFD_V2.FCStd
+DevFillet,mm,0.5,rounded skin-side edge,MFD_V2.FCStd
+Units,count,16,identical collection trees,MFD_V2.FCStd
+UnitAngle,deg,360 / Units,angle per tree,MFD_V2.FCStd
+GrooveWidth,mm,12 * Pixel,"branch groove width, printed",MFD_V2.FCStd
+TrunkWidth,mm,12 * Pixel,"trunk groove width, printed",MFD_V2.FCStd
+GrooveDepth,mm,0.1,"depth of every groove, open to the skin (whole layers)",MFD_V2.FCStd
+GrooveCAD,mm,GrooveWidth + 2 * XYComp,branch groove width in the CAD,MFD_V2.FCStd
+TrunkCAD,mm,TrunkWidth + 2 * XYComp,trunk groove width in the CAD,MFD_V2.FCStd
+TrunkStart,mm,2,inner end of each trunk,MFD_V2.FCStd
+Split1Radius,mm,3.95,trunk splits into 2 branches here,MFD_V2.FCStd
+Split2Radius,mm,7.85,each branch splits into 2 here,MFD_V2.FCStd
+GrooveEnd,mm,14,outer end of the grooves (0.5 mm inside the rounded edge),MFD_V2.FCStd
+Branch1Angle,deg,UnitAngle / 4,first-level branch angle from its trunk,MFD_V2.FCStd
+Branch2Angle,deg,UnitAngle / 8,second-level branch angle from its parent,MFD_V2.FCStd
+Arc1Half,deg,Branch1Angle + GrooveCAD / 4 / Split1Radius * 180 / pi,half span of the first split arc (CAD),MFD_V2.FCStd
+Arc2Half,deg,Branch2Angle + GrooveCAD / 4 / Split2Radius * 180 / pi,half span of the second split arc (CAD),MFD_V2.FCStd
+Arc1HalfP,deg,Branch1Angle + GrooveWidth / 4 / Split1Radius * 180 / pi,"the same, printed size (fluid)",MFD_V2.FCStd
+Arc2HalfP,deg,Branch2Angle + GrooveWidth / 4 / Split2Radius * 180 / pi,"the same, printed size (fluid)",MFD_V2.FCStd
+ViaDiameter,mm,10 * Pixel,"via diameter, printed: straight hole from the trunk floor to the top face",MFD_V2.FCStd
+ViaCAD,mm,ViaDiameter + 2 * XYComp,via diameter in the CAD,MFD_V2.FCStd
+ViaExit,mm,ViaDiameter + 2 * PlateGrow,"via end at the top face, printed",MFD_V2.FCStd
+ViaExitCAD,mm,ViaExit + 2 * XYComp,the same in the CAD,MFD_V2.FCStd
+ViaRadialPos,mm,3.1,via position on each trunk,MFD_V2.FCStd
+PegDiameter,mm,13 * Pixel,"lid centring peg diameter, printed",MFD_V2.FCStd
+PegCAD,mm,PegDiameter - 2 * XYComp,peg diameter in the CAD,MFD_V2.FCStd
+PegLength,mm,0.3,peg length below the lid underside,MFD_V2.FCStd
+PegRadialPos,mm,4.6,peg position (between the chamber and the glue groove),MFD_V2.FCStd
+PegAngle,deg,UnitAngle / 2,"first peg direction, midway between two trees; the second is opposite",MFD_V2.FCStd
+PegHole,mm,PegDiameter + 2 * FitClearance,"peg hole diameter in the device top face, printed",MFD_V2.FCStd
+PegHoleCAD,mm,PegHole + 2 * XYComp,the same in the CAD,MFD_V2.FCStd
+PegHoleExitCAD,mm,PegHoleCAD + 2 * PlateGrow,"peg hole mouth at the top face, CAD",MFD_V2.FCStd
+PegHoleDepth,mm,0.6,blind peg hole depth (room for resin cured into the hole floor),MFD_V2.FCStd
+LidRadius,mm,6,lid radius,MFD_V2.FCStd
+LidThick,mm,0.8,lid thickness,MFD_V2.FCStd
+LidBase,mm,DevThick,lid underside height (rests on the device top face),MFD_V2.FCStd
+LidTop,mm,LidBase + LidThick,lid top (wick side),MFD_V2.FCStd
+ChamberRadius,mm,3.75,sensing chamber radius (recess in the lid underside),MFD_V2.FCStd
+ChamberDepth,mm,0.2,sensing chamber height,MFD_V2.FCStd
+ChamberCAD,mm,ChamberRadius + XYComp,chamber radius in the CAD,MFD_V2.FCStd
+Ceiling,mm,LidBase + ChamberDepth,chamber ceiling height,MFD_V2.FCStd
+RecessRadius,mm,2.25,electrode pocket radius (two half-discs in the chamber ceiling),MFD_V2.FCStd
+RecessDepth,mm,0.05,electrode pocket depth above the ceiling,MFD_V2.FCStd
+RecessRib,mm,20 * Pixel,rib between the two electrode pockets (carries the vent),MFD_V2.FCStd
+RecessRotation,deg,90,direction pocket A faces,MFD_V2.FCStd
+RecessCAD,mm,RecessRadius + XYComp,pocket radius in the CAD,MFD_V2.FCStd
+RibCAD,mm,RecessRib - 2 * XYComp,rib width in the CAD,MFD_V2.FCStd
+VentDiameter,mm,12 * Pixel,"central vent / outlet into the wick, printed",MFD_V2.FCStd
+VentCAD,mm,VentDiameter + 2 * XYComp,vent diameter in the CAD,MFD_V2.FCStd
+VentExit,mm,VentDiameter + 2 * PlateGrow,"vent mouth at the lid top, printed",MFD_V2.FCStd
+VentExitCAD,mm,VentExit + 2 * XYComp,the same in the CAD,MFD_V2.FCStd
+WireDiameter,mm,9 * Pixel,"electrode wire hole, printed (wire up to 0.25 mm)",MFD_V2.FCStd
+WireCAD,mm,WireDiameter + 2 * XYComp,wire hole diameter in the CAD,MFD_V2.FCStd
+WireExitCAD,mm,WireCAD + 2 * PlateGrow,"wire hole mouth at the lid top, CAD",MFD_V2.FCStd
+WireRadialPos,mm,1.4,wire hole position on each pocket axis,MFD_V2.FCStd
+GlueInnerR,mm,5,"glue groove inner radius (lid underside), printed",MFD_V2.FCStd
+GlueOuterR,mm,5.5,"glue groove outer radius, printed",MFD_V2.FCStd
+GlueDepth,mm,0.15,glue groove depth,MFD_V2.FCStd
+MaskClear,mm,2 * Pixel,"printed gap per side, mask plug in the lid chamber",Mask_V2.FCStd
+PlugCAD,mm,ChamberRadius - MaskClear - XYComp,plug radius in the CAD,Mask_V2.FCStd
+FlapThick,mm,0.5,flap thickness (rests on the lid underside),Mask_V2.FCStd
+PegClearCAD,mm,PegDiameter + 6 * Pixel + 2 * XYComp,"flap holes for the lid pegs, CAD",Mask_V2.FCStd

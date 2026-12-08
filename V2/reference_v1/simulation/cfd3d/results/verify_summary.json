@@ -1,0 +1,7 @@
+{
+ "kappa_circle": 0.020833269037920637,
+ "kappa_half": 0.01530138322581663,
+ "Qhat_half_series": 0.0743891955149335,
+ "Qhat_half_fem_richardson": 0.07438933606616074,
+ "V_device_mm3": 44.97315861543127
+}

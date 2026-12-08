@@ -1,0 +1,7 @@
+dens_per_cm2,model,t_first_p5_min,t_first_p50_min,t_first_p95_min,deterministic_min,mean_glands_per_groove,P_groove_without_gland,mean_dead_unit_fraction
+50,nobackfill,199.358,229.929,268.517,256.838,10.0422,6.25e-05,6.25e-05
+50,backfill,224.179,257.025,300.407,256.838,10.0422,6.25e-05,6.25e-05
+150,nobackfill,76.0641,82.7623,90.4072,85.6127,30.0951,0,0
+150,backfill,79.0114,85.7236,93.5382,85.6127,30.0951,0,0
+250,nobackfill,47.3967,50.5207,53.9188,51.3676,50.1608,0,0
+250,backfill,48.3133,51.394,54.8859,51.3676,50.1608,0,0

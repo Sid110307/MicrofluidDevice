@@ -1,0 +1,12 @@
+element,value_Pa_s_m3,value_Pa_per_uL_min
+Rp_half,3.13614e+13,522.69
+Rp_branch,3.13614e+13,522.69
+Rp_trunk,2.32573e+13,387.622
+Rp_circ,2.03633e+12,33.9389
+R_groove,1.1656e+11,1.94267
+R_inner_HP,1.42543e+09,0.0237572
+R_end_Dagan,4.19825e+08,0.00699708
+R_conn,0,0
+R_inner,1.84526e+09,0.0307543
+R_unit,1.18406e+11,1.97343
+R_parallel,5.92029e+09,0.0986714

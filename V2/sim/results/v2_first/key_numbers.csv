@@ -1,0 +1,39 @@
+quantity,value,unit,note
+total sweat-path volume,37.8444,uL,
+dead volume to first electrode contact,33.8683,uL,channels + reservoir ring outside R_el
+skin-open (gland-capturing) area,2.68665,cm2,
+"groove resistance, tip to via (FEM rectangles, shares of unit flow)",1.1656e+11,Pa s/m3,1.94 Pa per uL/min
+via resistance incl. Dagan end correction,1.84526e+09,Pa s/m3,
+20 units in parallel,5.92029e+09,Pa s/m3,
+branch rectangle fRe (FEM),17.7069,-,
+branch rectangle Taylor coefficient kappa (Pe=U d/D),0.0237608,-,
+"max network back-pressure at max sweat rate (5 nL/min, 250/cm2)",0.209674,Pa,
+"capillary-only groove fill time (60/80 deg), ODE vs Washburn",114 ms vs 107 ms,-,inertia adds a few %
+"groove capillary pressure (theta_r=60, theta_s=80)",627.109,Pa,
+"groove capillary pressure range over theta_r 30-90, theta_s 60-100",-122 .. 1226,Pa,
+"burst pressure, via exit into chamber floor (beta=90 deg)",692.82,Pa,
+viscous / capillary pressure ratio at max sweat rate,0.00033435,-,
+lowest groove capillary pressure over resin 40-95 deg (skin 80 deg),25.6824,Pa,positive = grooves wick by themselves
+resin contact angle above which the grooves stop wicking (skin 80 deg),96.5,deg,
+"largest pressure the glands must supply, resin 40-95 deg (lid = resin)",800,Pa,gland stall pressure 2650 Pa
+"total captured sweat flow (baseline 1 nL/min/gland, 150/cm2)",0.402997,uL/min,
+time to fill channels (baseline),70.009,min,
+time to first electrode contact (baseline),84.0411,min,
+time to full reservoir (baseline),93.9073,min,
+"time to first electrode contact, full sweep",10 .. 2521,min,q 0.1-5 nL/min/gland x 50-250 glands/cm2
+"evaporation through D0.5 mm lid vent (33 C, 50% RH)",0.00801771,uL/min,
+sealed (unvented) device: sweat admitted before gland stall,0.964535,uL,P_s = 2.65 kPa
+captured gland fraction (centre in open strip),0.405352,-,
+age of first sample reaching electrodes (baseline),47.5342,min,mean time since secretion
+"sensor t90 to a [Na+] step, baseline 0.403 uL/min (vent overflow)",179.981,min,
+"sensor t50 to a [Na+] step, baseline 0.403 uL/min",72.0478,min,
+"sensor t90, 3.358 uL/min",21.3287,min,
+"sensor t90, 0.01343 uL/min",5585.64,min,
+tanks-in-series equivalent N (baseline),1.75893,-,
+Nernst slope at 33 C,60.7467,mV/decade,"32 C: 60.55, 34 C: 60.95"
+apparent slope vs log[Na+] 10-100 mM (Davies),56.8555,mV/decade,
+"K+ interference at 10 mM Na+, 6 mM K+, logK=-2.5",0.0196336,mM,
+"3-sigma detectable change, sigma_E=0.2 mV",2.30034,%,
+MC: fraction of samples with non-wicking groove (Pcap<0),0.014,-,
+MC t_first 5/50/95 %,16 / 111 / 1077,min,
+MC t90 5/50/95 %,34 / 239 / 2380,min,

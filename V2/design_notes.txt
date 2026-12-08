@@ -1,0 +1,220 @@
+MFD V2 for the Original Prusa SL1 - design notes
+================================================
+Units mm, uL (= mm3), min. 1 px = one SL1 LCD pixel = 0.04725 mm; 1 layer = 0.025 mm. Sizes are as PRINTED; the CAD
+adds the over-cure compensation XYComp (1 px per side) to every cavity and takes it off every peg. Baseline and Monte
+Carlo ranges exactly as V1: 1 nL/min per gland, 150 glands/cm2, resin 60 deg, skin 80 deg, 33 C.
+FACT = taken from a source (keys in section 9). INFERENCE = our reasoning, not measured.
+
+1  WHAT THE SL1 DOES TO SMALL FEATURES
+FACTS
+- 2560 x 1440 colour LCD over 120.96 x 68.04 mm, i.e. 47.25 um square pixels; layers 0.025 - 0.1 mm; 405 nm; only the
+  blue sub-pixel passes the light [P5, P6, P13, L25]. Prusa profiles at 0.025 mm: about 5 s per layer, 30 - 35 s for
+  the first layers [P13].
+- Sideways growth: on an LCD printer with exactly this pixel, printed lines came out about 50 um wider than drawn and
+  heights matched the drawing [L5]. Longer exposure grows outer contours and shrinks holes; a 2-pixel contour offset
+  corrected it [L11]. One study found open channels WIDER than drawn at every exposure [L13]. Brightness varies about
+  3x across an LCD and the light spreads at 1 - 3 deg [L10].
+- Smallest features: about 4 px sideways [L1, L2]; tall narrow LCD features 3 - 4 px [L4]; Form 3: walls 0.2 mm,
+  holes 0.5 mm [F2]. Prusa publishes no minimum feature size for the SL1.
+- Covered channels: light passing through the layers printed above a cavity cures the resin left in it. Commercial
+  resins let light 120 - 180 um deep [L9, L12]. On an SL1 a 0.3 mm channel clogged under 4 roof layers [L12]; buried
+  0.15 - 0.35 mm channels failed in a tough resin [P16]. Holes along Z and short drainable paths help [L8, L13, P16].
+- Cleaning: flush small channels with IPA by syringe, keep the total IPA time under 10 min, blow out, dry before
+  curing [F4, P10, P11, P18]. IPA swells cured resin [L14]. Thin flat parts can warp while drying and curing
+  [P8, F5, L16, L17].
+- Water contact angle of commercial resins 50 - 88 deg (standard 50, ABS-like 85, tough 88) [L14]; Formlabs Clear
+  97.5 [L19, abstract only]. Plasma or UV-ozone lowers it for days only [L4, L18]; 0.05 - 0.1 % Tween 20 gives
+  31 - 46 deg [L4].
+- Sweat glands push 1.8 - 5.6 kPa at the skin surface [L20]; the model uses 2.65 kPa, as V1.
+INFERENCES
+- Over-cure about 1 px per side, uncertain by +-1 px (either sign) until measured on the test coupon.
+- At these sizes any cavity with resin printed over it may clog (bleed-through about 0.2 - 0.37 mm, from summing the
+  dose of the layers above for a penetration depth of 120 - 180 um). So no part has a covered cavity: every groove,
+  pocket and recess opens toward the vat, and every hole runs straight through along Z.
+- The first layers get about 6x the exposure and grow sideways much more, so holes need a wider mouth at the plate face.
+
+2  SL1 DESIGN RULES (checked in sim/sweep.py, set in the Params sheet of cad/MFD_V2.FCStd)
+rule                            value                                          basis
+grid                            widths in whole px, depths in whole layers     pixel and layer of the SL1 [P6, P13]
+over-cure compensation          CAD cavity +1 px per side, peg -1 px (XYComp)  [L5, L11]; calibrate on the coupon
+unknown resin                   all wicking checks also with grooves 2 px      sign and size of over-cure uncertain
+                                narrower than intended                         [L5, L11, L13]
+groove opening, worst print     >= 4 px (0.19 mm)                              [L1, L2, L4]
+groove depth                    >= 4 layers (0.10 mm)                          half stays open at the largest skin
+                                                                               bulge of the Monte Carlo (0.05)
+resin rib between grooves       >= 0.20 mm printed (CAD >= 2 px)               [F2]; ribs only 0.1 mm tall
+via (vertical hole)             >= 10 px (0.47 mm); vent 12 px, wire hole 9 px [F2] 0.5 mm; short (0.9 mm), open at
+                                                                               both ends, printed along Z
+hole mouth on the plate face    +4 px per side over the first 6 layers         over-exposed first layers [P13]
+via mouth to chamber wall       >= 0.20 mm                                     lid centring tolerance + land
+blind hole (lid peg)            hole 0.3 mm deeper than the peg                bleed-through under its floor (inference)
+peg fit                         2 px per side (coupon tests 1 - 5 px)          to be measured; the lid is also glued
+covered cavities                none in any part                               [L9, L12, P16]
+supports, trapped resin         none: parts lie flat on the plate, every       [P1, P3, P4, P9, F3, L6]
+                                cavity opens toward the vat
+wicking                         positive capillary pressure for resin          requirement of this rework
+                                40 - 95 deg, skin 80 deg, worst print
+
+3  HOW THE PARTS PRINT (PRINT_GUIDE.txt for the steps)
+- Patch: flat, top face on the build plate, skin face toward the vat (printed last). The grooves open toward the vat;
+  the vias run straight up through the 1 mm disc and end in a widened mouth at the top face. Nothing else is in the
+  patch apart from two blind peg holes (0.6 deep) in its top face, so no chamber, pocket or channel has a roof.
+- Lid: flat, top face on the plate. The chamber (dia 7.5 x 0.20), the two electrode pockets above it (0.05 deep),
+  the glue groove and the two pegs all face the vat; the vent and the two wire holes run straight through.
+- Mask: flat, flap on the plate; plug and windows face the vat.
+- No supports and no pad: the faces on the plate are flat, and the skin face, chamber and pockets are never touched.
+  The only overhangs are 4 px ledges where a widened hole mouth steps down to the hole; they need no support.
+- Changes forced by this: the chamber, pockets, vent and wire holes moved from the patch into the lid; the buried
+  electrode-lead channels of the first V2 (dia 0.4 inside the disc) are gone, the wires enter through the lid; the
+  engraved name and the wick seat are gone (both were recesses in faces that now lie on the build plate, where the
+  over-exposed first layers fill them); the tongue-and-groove lid joint became two pegs in blind holes of the patch
+  plus a glue groove in the lid.
+
+4  OPTIMISATION (sim/sweep.py; results/sweep_screen.csv, sweep_finalists.csv, sweep_design.csv, sweep_theta.csv)
+Candidates: 1260 on the printable grid: 12, 14, 16, 18, 20 trees x branch groove 7 - 13 px x via 10, 11, 12 px x trunk
+= via + 2 or + 4 px (at least the branch width) x 1 or 2 splits x depth 4, 5, 6 layers; chamber 0.20 deep. The split
+radii are the smallest that keep every rib 0.20 mm (rounded up to 0.05); the vias sit as far out as the chamber-edge
+rule allows (r 3.1). Each candidate gets the section 2 rules, the wicking check (resin 40 - 95 deg, worst print), the
+fill barrier, gland capture, volumes and fill times; the 48 fastest that pass everything also get t90 (1D chamber) and
+1000 Monte Carlo samples (V1 ranges, the same random numbers for every candidate). Then one knob at a time around the
+choice (sweep_design.csv, 1000 samples each; sweep_theta.csv = wicking against resin angle for all three designs).
+Screen: 84 candidates fail a print rule (too many wide trunks to start inside the via ring), 180 fail the wicking rule
+(7 - 8 px grooves 5 - 6 layers deep), 1008 pass. The groove depth decides most: best first reading 85 / 101 / 118 min
+at 4 / 5 / 6 layers. Two splits beat one (85 vs 93 min). The smallest allowed via (10 px) is best. The tree count hardly
+matters (85 - 86 min from 12 to 20 trees). Wider grooves catch more glands and fill sooner, but the gain shrinks to
+under 1 min per px above 11 px. Among the 48 finalists the Monte Carlo failure rate spans only 32.9 - 33.9 %.
+
+One knob at a time around the choice (baseline first reading / t90 / Monte Carlo failure rate):
+knob           tried            result                                         choice
+groove depth   3 - 8 layers     69 -> 152 min, 142 -> 333 min, 28 -> 49 %       4 layers (0.10); 3 layers is faster but
+                                                                               breaks the depth rule
+groove width   6 - 14 px        98 -> 84 min, 201 -> 178 min, 37.5 -> 32.5 %;   12 px (0.567), see below
+                                wicking at resin 95 deg, worst print: -4 -> +39 Pa
+trunk width    12 - 16 px       no effect on time; wicking at 60/80 deg         12 px = groove width
+                                595 -> 564 Pa
+trees          12 - 20          87.1 / 86.0 / 85.6 / 85.7 / 86.2 min            16
+splits         1, 2             96.6 vs 85.6 min (31 vs 49 % of glands)         2
+via            8 - 13 px        83.5 -> 89.7 min; push needed 741 -> 456 Pa     10 px, the smallest the hole rule allows
+chamber depth  0.15 - 0.30      82.7 -> 91.5 min, 175 -> 191 min                0.20 kept: 0.15 is 3 % faster but leaves
+                                                                               less room for lid warp, glue or an
+                                                                               electrode deposit standing proud
+Why 12 px and not the fastest 13 - 14 px: 14 px gains only 1.5 min (2 %) and 0.6 points of failure rate, while the model
+gives every width the same skin bulge (0 - 0.05 mm) although skin sags further into a wider span (inference), and 51 -
+53 % instead of 49 % of the skin would lie over open grooves. 12 px is 1.6x the V1 groove width and still prints a
+10 px (0.47 mm) opening if the resin over-cures a pixel more than assumed. One width for trunk and branches also means
+one width to calibrate.
+
+5  CHOSEN DESIGN (export/parameters.csv lists every value and expression)
+Patch dia 30 x 1, skin-side edge R 0.5. 16 identical trees; every groove 12 px (0.567; CAD 0.661) wide and 4 layers
+(0.10) deep, open to the skin: trunk r 2.0 - 3.95, two branches at +-5.625 deg to r 7.85, each splitting into two at
++-2.8125 deg to r 14.0; the split arcs run a quarter groove width past the branch centrelines. Thinnest rib 0.20 at the
+splits. Via 10 px (0.4725; CAD 0.567) at r 3.1 in each trunk (1 px of trunk floor on each side), straight up to the
+top face, with an 18 px (0.85) mouth over the top 6 layers; mouth edge 0.225 inside the chamber wall. Two blind peg
+holes 17 px (0.80) x 0.6 at r 4.6, 11.25 and 191.25 deg (between trees), with plate-face mouths.
+Lid dia 12 x 0.8: chamber dia 7.5 x 0.20 in its underside (the patch top face is the chamber floor); two half-disc
+electrode pockets R 2.25 x 0.05 in the chamber ceiling, flat sides 20 px (0.945) apart, facing 90 and 270 deg; vent
+12 px (0.567) through the rib at the centre, 20 px mouth at the lid top; wire holes 9 px (0.425) at r 1.4 on the
+pocket axes; glue groove r 5.0 - 5.5 x 0.15; two pegs 13 px (0.614) x 0.3 at r 4.6, 2 px clearance per side.
+Mask: plug in the lid chamber (2 px clearance per side) with the two pocket windows, 0.5 flap with peg clearance holes.
+CAD checks (export/VALIDATION.txt): single valid solids, BOP clean, STEP/IGES re-import within 1e-8 mm3, watertight
+meshes, 16/16 tree paths and both wire holes open, pegs coaxial with their holes, reopen + recompute identical; the
+fluid domain matches the simulation planform to 0.007 %.
+
+6  RESULTS (results/key_numbers.csv; results/v1_vs_v2.csv compares all three designs)
+                                                  V1        first V2   SL1 V2
+skin-open area [mm2] / glands captured [%]        120 / 18  269 / 41   321 / 49
+sweat flow at baseline [uL/min]                   0.180     0.403      0.481
+volume before the electrode is wetted [uL]        35.8      33.9       41.2
+first reading / full chamber [min]                199 / 250 84 / 94    86 / 94
+sensor t50 / t90, 2D chamber model [min]          207 / 434 72 / 180   72 / 180
+wicking at resin 60 / skin 80 deg [Pa]            488       627        595
+lowest wicking, resin 40 - 95 deg, skin 80 [Pa]   18.7      25.7       39.0 (34.7 with grooves 2 px narrower)
+resin angle where wicking stops (skin 80) [deg]   96.5      96.5       97.5
+largest push needed, resin 40 - 95 deg [Pa]       689       800        593 (burst at the via exit; glands 2650)
+Monte Carlo median first reading / t90 [min]      297 / 676 111 / 239  113 / 236
+Monte Carlo failure, any of the three [%]        56.7      32.4       32.9
+  first reading later than 4 h [%]                53.7      31.2       31.7
+  grooves do not wick [%]                         1.4       1.4        1.7
+  never fills [%]                                 2.4       0.2        0.0
+verification checks passed                        33/33     29/29      36/36
+V1 reproduction: 69/69 key numbers and checks identical to the original V1 results (results/v1_reproduction.csv).
+Back-pressure at the highest sweat rate 0.24 Pa; evaporation through the vent 0.009 uL/min (1.8 % of baseline flow).
+In the Monte Carlo the sweat rate per gland dominates the first reading (Spearman -0.93), then gland density (-0.31);
+the failures are slow sweaters, as before. Beyond 95 deg (sweep_theta.csv): wicking at skin 80 deg is +39 Pa at 95,
+-43 Pa at 100 and -352 Pa at 120 deg; above about 97.5 deg the grooves fill only because the glands push, which they
+can (593 Pa needed), but filling is then no longer guided by the grooves.
+Transport model note: the 2D chamber model keeps the electrode pockets on the floor side, as in V1, while the SL1 lid
+has them in the ceiling. Across the 0.2 mm gap diffusion takes about 30 s, much less than the time sweat spends in the
+chamber (about 20 min at baseline), so the gap is mixed across its height and the side does not matter (inference).
+
+7  SIMULATION AND CAD CHANGES SINCE THE FIRST V2
+config.py     SL1 pixel and layer; three designs (v1, v2_first, v2) with identical physics, physiology and ranges.
+geometry.py   chamber in the lid, via and vent mouths, rib widths for the print rules.
+capillary.py  wicking with print offsets and skin bulge; fill barrier over the angle range; via-exit burst.
+sweep.py      search on the printable grid (section 4).
+run_all.py    --design v1 | v2_first | v2; CAD cross-checks for the SL1 design (chamber, pockets, groove per tree,
+              via, skin-open area, vent, STEP volume); vent label from the actual vent size.
+compare.py    three-way comparison, V1 reproduction check, figures/cmp_*.png.
+cad/          build_v2.py (SL1 parts and Params, print rules as expressions), export_v2.py (print-oriented meshes),
+              image_data.py and make_images.py (images/), make_validation.py (export/VALIDATION.txt);
+              print_test/build_coupon.py builds the coupon from the patch's own Params and tree.
+
+8  RISKS AND OPEN POINTS
+- Over-cure, exposure and resin are unverified: print the coupon first (print_test/EVALUATION.txt).
+- Resin wetting is the largest physical unknown; wicking stops near 97.5 deg (measure; plasma, UV-ozone or Tween 20).
+- 49 % of the skin lies over 0.57 mm open grooves; skin sag and debris are only modelled as a 0 - 0.05 mm bulge.
+- Peg holes: the floor may grow by bleed-through; 0.3 mm margin, checked on the coupon. Lid alignment: 0.225 mm between
+  via mouths and chamber wall; glue must stay out of the chamber and vent; lid warp would open the chamber gap.
+- Air in the ceiling pockets must leave through the chamber toward the central vent (the centre fills last).
+- The pad must take up about 30 uL per hour and stay on the vent; the model assumes it removes everything that arrives.
+
+9  SOURCES (read for this rework; PMC papers via NCBI E-utilities)
+P1  help.prusa3d.com/article/hollowing_117285
+P2  help.prusa3d.com/en/article/object-orientation_1658
+P3  help.prusa3d.com/article/tree-supports_1515
+P4  blog.prusa3d.com/how-to-slice-3d-objects-for-the-original-prusa-sl1/
+P5  help.prusa3d.com/article/original-prusa-sl1-vs-sl1s-speed_233097
+P6  blog.prusa3d.com/introducing-original-prusa-sl1-open-source-sla-3d-printer-by-josef-prusa_8844/
+P7  help.prusa3d.com/article/resin-calibration-sl1-sl1s_112182
+P8  help.prusa3d.com/article/warped-layers-sl1-sl1s_1796
+P9  help.prusa3d.com/article/print-detached-from-supports-sl1-sl1s_1791
+P10 help.prusa3d.com/article/using-the-cw1-washing_112124
+P11 help.prusa3d.com/article/using-the-cw1-drying-and-curing_112137
+P12 PrusaSlicer 2.8.1 src/libslic3r/PrintConfig.cpp (GitHub)
+P13 PrusaSlicer 2.8.1 resources/profiles/PrusaResearchSLA.ini and PrusaSlicer-settings-prusa-sla 1.0.12 (GitHub)
+P14 PrusaSlicer release notes 2.8.0-rc1 and 2.6.0-alpha2
+P15 PrusaSlicer 2.8.1 src/slic3r/GUI/Gizmos/GLGizmoHollow.cpp
+P16 forum.prusa3d.com, "Slicing and printing 150-350 micron channels" (SL1)
+P17 forum.prusa3d.com, "Is there a way to position a model pixel perfect for resin printing"
+P18 help.prusa3d.com/article/cw1-s-basic-use-and-lcd-menu_112305
+F1  formlabs.com/support/Design-Specs/
+F2  formlabs.com/eu/support/Design-specifications-for-3D-models-form-3/
+F3  formlabs.com/uk/support/Preventing-suction-cups-in-PreForm/
+F4  formlabs.com/support/Cleaning-Internal-Cavities-and-Channels/
+F5  formlabs.com/blog/how-to-post-cure-3d-prints/
+L1  Gong et al. 2015, RSC Adv (abstract)
+L2  Gong, Woolley, Nordin 2016, Lab Chip, PMC4917409
+L3  Gong et al. 2017, Lab Chip, PMC5571981
+L4  Shafique et al. 2024, Lab Chip (preprint, researchhub.com)
+L5  Mohamed et al. 2019, J Manuf Mater Process 3(1) 26
+L6  Musgrove, Catterton, Pompano 2022, PMC9454328
+L7  Macdonald et al. 2017, Anal Chem (abstract, PubMed 28281349)
+L8  Bhattacharjee et al. 2016, PMC4862901
+L9  Xu et al. 2022, Nat Commun, PMC8854570
+L10 Caplins et al. 2023, Addit Manuf, PMC9890382
+L11 Turek et al. 2025, Appl Sci 15(13) 7412
+L12 Ahmed, Sullivan, Priye 2022, Biosensors 12(8) 652
+L13 Liu et al. 2026, Micromachines 17(2) 236
+L14 Radziunas-Salinas et al. 2026, ACS Omega, PMC13520512
+L15 Morder & Schultz 2024, Analyst, PMC10926779
+L16 Wu et al. 2019, Soft Matter (abstract, PubMed 31317163)
+L17 Catterton, Montalbine, Pompano 2021, Langmuir, PMC8564629
+L18 Dou et al. 2021, Sensors, PMC8309867
+L19 Kecili & Tekin 2020, Biomicrofluidics, PMC7173975 (abstract)
+L20 Choi et al. 2017, Lab Chip, PMC5561737
+L21 Schulz et al. 1969, J Clin Invest (jci.org/articles/view/106113)
+L22 Koh et al. 2016, Sci Transl Med (rogersgroup.northwestern.edu)
+L23 Wu et al. 2023, Sci Adv, PMC10881187
+L24 Yang 2023, Mater Horiz (PubMed 37641877)
+L25 osti.gov/servlets/purl/1879283 (LCD sub-pixel transmission)
+L26 liqcreate.com, anti-aliasing and blur settings

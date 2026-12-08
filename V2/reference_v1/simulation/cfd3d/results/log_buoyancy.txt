@@ -1,0 +1,10 @@
+20:50:35 stage adcheck
+20:55:03 stage buoyancy
+20:57:04 buoyancy open 0.3 flat_g_-z 9.754627468742944
+20:58:01 buoyancy open 0.3 upright_g_-x 236.80883708163577
+20:58:47 buoyancy open 1.0 flat_g_-z 8.085767826629002
+20:59:26 buoyancy open 1.0 upright_g_-x 217.03318569292642
+21:00:00 buoyancy wick 0.3 flat_g_-z 5.483584425571759
+21:01:04 buoyancy wick 0.3 upright_g_-x 138.87164727784938
+21:01:36 buoyancy wick 1.0 flat_g_-z 3.887456886822103
+21:02:27 buoyancy wick 1.0 upright_g_-x 107.67920224787387

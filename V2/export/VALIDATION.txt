@@ -1,0 +1,78 @@
+MFD V2 for the Original Prusa SL1 - CAD export validation
+FreeCAD 1.1 / OpenCASCADE for the B-rep build and re-import, trimesh 5.2.2 for the meshes. Units: mm, mm2, mm3 (1 mm3 = 1 uL).
+Every file below was read back from disk after export. Source: V2/cad/MFD_V2.FCStd and Mask_V2.FCStd, built by
+V2/cad/build_v2.py and exported by V2/cad/export_v2.py; test coupon built by V2/print_test/build_coupon.py.
+
+1  B-rep files, assembly frame (skin face z = 0, patch top face z = 1, lid on top), re-imported
+file                          bytes valid solids closed faces       volume       source  bounding box                      BOP check
+MFD_V2_device.step          1132323   yes      1    yes   716   658.954850   658.954850  XY +-15, Z 0..1                   ok
+MFD_V2_device.igs           1934523   yes      1    yes   716   658.954850   658.954850  XY +-15, Z 0..1                   ok
+MFD_V2_lid.step               28297   yes      1    yes    28    77.133233    77.133233  XY +-6, Z 0.7..1.8                ok
+MFD_V2_lid.igs                67554   yes      1    yes    28    77.133233    77.133233  XY +-6, Z 0.7..1.8                ok
+MFD_V2_mask.step              14050   yes      1    yes    11    52.350254    52.350254  XY +-6, Z 0.5..1.2                ok
+MFD_V2_mask.igs               30051   yes      1    yes    11    52.350254    52.350254  XY +-6, Z 0.5..1.2                ok
+MFD_V2_fluid_domain.step    1125550   yes      1    yes   733    45.415117    45.415117  XY +-14, Z 0..1.8                 ok
+MFD_V2_fluid_domain.igs     1949346   yes      1    yes   733    45.415117    45.415117  XY +-14, Z 0..1.8                 ok
+STEP headers: all files FILE_SCHEMA AUTOMOTIVE_DESIGN (AP214), length unit SI_UNIT(.MILLI.,.METRE.), one PRODUCT named after the file
+IGES: global units flag 2 (MM); one type-186 manifold solid B-rep entity per file
+Largest volume change through STEP/IGES: 1.2e-08 mm3. OCC strict BOP check after re-import: passes for every file.
+Fusion 360 / Inventor: open the .step files (IGES as fallback); they come in as one solid each, in mm.
+
+2  Meshes (FreeCAD MeshPart, linear deflection 0.002 mm, angular deflection 0.15 rad)
+Print files (*_print) are turned so that the face printed on the SL1 build plate lies at z = 0: patch top
+face down (skin side up, towards the vat), lid top face down, mask flap down. The fluid domain is in the
+assembly frame.
+file                               bytes triangles watertight winding bodies genus       volume  vs B-rep  unit
+MFD_V2_device_print.stl          1686884     33736        yes     yes      1    16   658.883672  -0.0108%  binary STL (mm)
+MFD_V2_device_print.3mf           340384     33736        yes     yes      1    16   658.883959  -0.0108%  3MF unit="millimeter"
+MFD_V2_lid_print.stl              283484      5668        yes     yes      1     3    77.117843  -0.0200%  binary STL (mm)
+MFD_V2_lid_print.3mf               53690      5668        yes     yes      1     3    77.117828  -0.0200%  3MF unit="millimeter"
+MFD_V2_mask_print.stl             117684      2352        yes     yes      1     4    52.342092  -0.0156%  binary STL (mm)
+MFD_V2_mask_print.3mf              23098      2352        yes     yes      1     4    52.342081  -0.0156%  3MF unit="millimeter"
+MFD_V2_fluid_domain.stl           805684     16112        yes     yes      1     0    45.408170  -0.0153%  binary STL (mm)
+MFD_V2_fluid_domain.3mf           146900     16112        yes     yes      1     0    45.408135  -0.0154%  3MF unit="millimeter"
+FreeCAD Mesh check on all STL files: solid, no non-manifold edges, 1 component.
+Genus (through-holes): patch 16 = 16 vias (peg holes are blind); lid 3 = vent + 2 wire holes; mask 4 = 2 windows + 2 peg clearance holes; fluid domain 0 = tree-shaped, no closed loops.
+  MFD_V2_device_print: z -0.0000..1.0000 mm, contact with the build plate 693.03 mm2 (plate face at z = 1 in the assembly frame, turned over)
+  MFD_V2_lid_print: z -0.0000..1.1000 mm, contact with the build plate 110.96 mm2 (plate face at z = 1.8 in the assembly frame, turned over)
+  MFD_V2_mask_print: z -0.0000..0.7000 mm, contact with the build plate 94.96 mm2 (plate face at z = 0.5 in the assembly frame)
+
+3  Fluid domain (MFD_V2_fluid_domain): printed sizes, built additively from the same parameters
+region                                        CAD volume  analytic / check
+grooves (z < GrooveDepth)                      32.097717  16 x 2.006244 = 32.099900 (planform raster, sim; +0.007%)
+vias incl. widened mouths                       3.467624  3.467624
+sensing chamber (in the lid)                    8.835729  8.835729
+electrode pockets (2 half-discs)                0.795216  0.795216
+vent incl. mouth                                0.218831  0.218831
+total                                          45.415117  1 solid, 733 faces, valid, BOP ok
+Sweat path to the electrode (grooves + vias + chamber ring outside the pockets): CAD 41.2202 uL, sim 41.2224 uL.
+Openings (planar faces of the solid): skin z = 0: 16 faces (one per tree), 320.9772 mm2; sim planform 320.9990 mm2 (+0.007%).
+  lid top z = 1.8: vent mouth 0.7014 mm2. No other openings.
+
+4  Patch, lid, mask
+Patch (MFD_V2_device): 658.954850 mm3, 716 faces, valid True, 1 solid, BOP ok.
+Lid (MFD_V2_lid): 77.133233 mm3, 28 faces, valid True, 1 solid, BOP ok.
+Mask (MFD_V2_mask): 52.350254 mm3, 11 faces, valid True, 1 solid, BOP ok.
+Rounded disc 701.839559 = patch 658.954850 + CAD cavities 42.884708 (cavities include the over-cure compensation and the peg holes).
+Fluid domain outside the patch cavities: 0 mm3 (the printed-size sweat path lies inside the CAD cavities).
+Overlaps: patch/fluid 0, lid/fluid 0, patch/lid 0, mask/lid 0 mm3.
+Junctions: a polyline through every groove of every tree (4 branch ends -> splits -> trunk -> via -> chamber ->
+  centre -> vent) stays inside the fluid and never touches the patch or the lid: 16/16 trees open, smallest clearance 0.050 mm (path at mid groove depth).
+  Wire holes: open from the pocket to the lid top, clearance 0.260 mm around the axis.
+Lid pegs: 2 pegs, coaxial with the patch holes within 2.2e-16 mm; radial gap 0.1890 mm in the CAD (= FitClearance + 2 x XYComp); peg tip 0.30 mm above the hole floor.
+
+5  FreeCAD files
+Feature errors after the build and after re-open: none.
+Re-open + recompute of every feature: Device identical (658.954850 mm3, 716 faces); Lid identical (77.133233 mm3, 28 faces); FluidDomain identical (45.415117 mm3, 733 faces); Mask identical (52.350254 mm3, 11 faces).
+All positions and sizes are expressions on the Params spreadsheet (sizes as printed; the CAD adds XYComp to
+every cavity and takes it off every peg); every feature is attached to its body's origin planes. Patterned
+bars are sketch-based so that the polar patterns copy them exactly.
+
+6  SL1 test coupon (V2/print_test)
+SL1_test_coupon: 1377.0399 mm3, valid True, 1 solid, BOP ok, 44.00 x 32.00 x 1.00 mm, z from -0.000.
+SL1_test_pegkey: 31.3769 mm3, valid True, 1 solid, BOP ok, 8.00 x 5.00 x 1.10 mm, z from 0.000.
+Probe points inside every groove, hole and the tree's via: 100/100 open; probe points in every rib and above every peg-hole floor: 10/10 in resin.
+SL1_test_coupon.stl              1872184     37442        yes     yes      1    15  1377.044722  +0.0003%  binary STL (mm)
+SL1_test_coupon.3mf               382359     37442        yes     yes      1    15  1377.044869  +0.0004%  3MF unit="millimeter"
+SL1_test_pegkey.stl                34284       684        yes     yes      1     0    31.374523  -0.0077%  binary STL (mm)
+SL1_test_pegkey.3mf                 7116       684        yes     yes      1     0    31.374520  -0.0077%  3MF unit="millimeter"

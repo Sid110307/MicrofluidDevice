@@ -1,0 +1,110 @@
+MFD sweat-sodium patch, V2 for the Original Prusa SL1 - what changed and why
+===========================================================================
+
+IN SHORT
+The first V2 was drawn without a particular printer in mind; several of its features (hollows in both faces of the
+disc, wire channels buried inside it, 0.35 mm holes) would be hard to print reliably on a resin printer.
+This version is redesigned for the Original Prusa SL1 resin printer: every small size is a whole number of the
+printer's pixels (0.047 mm) and layers (0.025 mm), no groove, chamber or channel ever has resin printed over it, no
+supports are needed, and liquid resin can be washed out of every groove and hole. In the simulation it works as well
+as the first V2: the first reading comes 2.3 times sooner than with V1, and the reading follows a change in sweat
+sodium 2.4 times faster. Print the test coupon first: it shows how your resin and settings reproduce the small
+features and what to change.
+
+BEFORE / AFTER
+At a typical sweat rate: each sweat gland makes 1 nL (one billionth of a litre) per minute, 150 glands per cm2 of
+skin. uL = microlitre (one millionth of a litre). All three designs run through the same simulation code with the same
+assumptions; the code still reproduces the original V1 results exactly.
+
+                                                      V1 (as built)   first V2     V2 for the SL1
+  Sweat glands under the patch whose sweat is caught       18 %          41 %          49 %
+  Sweat collected                                       0.18 uL/min   0.40 uL/min   0.48 uL/min
+  Sweat needed before the electrodes are covered         35.8 uL       33.9 uL       41.2 uL
+  Time to first reading (dry patch until the
+    electrodes are covered)                               199 min        84 min        86 min
+  Response time: time until 90 % of a step change
+    in sweat sodium shows up at the electrodes            434 min       180 min       180 min
+  Simulated patches that fail, out of 2000 random ones     57 %          32 %          33 %
+    - first reading later than 4 hours                     54 %          31 %          32 %
+    - never fills (sweat evaporates as fast as it comes)   2.4 %         0.2 %         0 %
+    - grooves do not pull sweat in by themselves           1.4 %         1.4 %         1.7 %
+  Grooves pull sweat in by themselves up to a resin
+    contact angle of (skin 80 degrees)                    96.5 deg      96.5 deg      97.5 deg
+  Largest push the sweat glands must give (resin
+    40 - 95 degrees; glands manage about 2650 Pa)          689 Pa        800 Pa        593 Pa
+  Sizes on the SL1 pixel and layer grid                    no            no            yes
+  Simulation self-checks passed                          33 of 33      29 of 29      36 of 36
+
+The random patches vary everything that is uncertain: sweat rate (0.1 to 5 nL/min per gland), number of glands (50 to
+250 per cm2), how well sweat wets the resin and the skin, print tolerances, skin bulging into the grooves and
+evaporation. Almost all failures are people who sweat slowly. The new design catches more glands but also holds more
+sweat before the electrodes are covered, so the time to the first reading stays about the same as in the first V2.
+Full table: sim/results/v1_vs_v2.csv. The first V2 shows 29 self-checks: its 7 checks against the CAD model no longer
+apply, because the CAD model now holds the SL1 design.
+
+WHAT CHANGED COMPARED WITH THE FIRST V2
+1. Every small size fits the printer. Widths are whole SL1 pixels and depths whole 0.025 mm layers. The printer cures a
+   little resin beyond the edge of every lit area, so the CAD makes every hollow one pixel wider on each side (and the
+   pegs one pixel narrower); the test coupon measures how much your resin really does this.
+2. The patch prints flat with its skin side facing the resin tank, without supports. Grooves are printed last and open
+   toward the tank, so no resin is trapped in them and nothing touches the skin side.
+3. The sensing chamber, the electrode pockets, the vent and the electrode wire holes moved into the lid. In a patch
+   printed skin side up, a chamber in its top face would be sealed off by the build plate and the layers printed over
+   it, and resin trapped in such a space cures shut. Now each part only has hollows that open toward the tank, plus
+   straight holes.
+4. No hidden channels: the two wire channels buried inside the patch are gone. The electrode wires now go through two
+   small holes in the lid straight into the electrode pockets.
+5. Wider grooves and holes. All grooves are 0.57 mm wide (first V2: 0.35 and 0.45 mm), 0.10 mm deep as before. The 16
+   holes from the grooves up into the chamber are 0.47 mm (first V2: 20 holes of 0.35 mm). Where a hole meets the face
+   that sits on the build plate it is widened, because the first layers are exposed much longer and grow more.
+6. 16 groove trees instead of 20, each splitting twice into 4 grooves. Fewer, wider grooves keep at least 0.2 mm of
+   resin between neighbouring grooves where they split. They still catch more glands than before (49 % instead of 41 %).
+7. Lid 12 mm across and 0.8 mm thick (was 11 x 0.6). Two pegs under the lid drop into two holes in the patch and
+   centre it; the glue groove is now on the underside of the lid.
+8. The engraved name and the seat for the pad are gone: both were recesses in faces that now lie on the build plate,
+   where they would fill with resin.
+9. New: a test coupon (print_test/) with the critical features, and a print guide (PRINT_GUIDE.txt).
+10. Simulation: the same physics, plus the printing rules, a check that the grooves still pull sweat in for resin
+   angles 40 - 95 degrees with the worst print tolerances, and a new search over 1260 printable variants.
+
+WHAT CHANGED COMPARED WITH V1 (unchanged from the first V2)
+Grooves all the way round, branching like trees, instead of 40 straight grooves over three quarters of the disc;
+shallower flat-bottomed grooves; a straight hole from each tree up into the chamber instead of slanted channels whose
+joints are not connected in the V1 CAD; a chamber 0.2 mm tall instead of 0.525 mm; a lid with a vent into an absorbent
+pad; the mask rebuilt to fit. Unchanged: disc size and rounded skin-side edge, chamber width, the two electrode pockets.
+
+WHAT IT COSTS AND WHAT COULD GO WRONG
+- About half of the skin under the patch (49 %) lies over open grooves that are 0.57 mm wide (V1: 18 %, 0.35 mm).
+  Skin may sag further into a wider groove, and a skin flake can block it; the simulation allows the same 0 - 0.05 mm
+  of skin bulge for every groove width. Only a test on skin can tell.
+- How much your resin grows beyond the lit area is not known until you print the coupon. The design assumes one pixel
+  per side and still works if it is one pixel more; the coupon tells you what to change.
+- If the cured resin is poorly wetted by sweat (a water drop sits on it at more than about 95 degrees), the grooves no
+  longer pull sweat in by themselves and fill only because the glands push. PRINT_GUIDE.txt (section 6) says how to
+  check and treat it.
+- More sweat is needed before the first reading (41 uL instead of 34 uL), because there are more grooves to fill.
+- The lid is a separate part and is glued; glue must stay out of the chamber and the vent. The pad on the lid must take
+  up about 30 uL of sweat per hour and stay in contact with the vent.
+- The exposure settings are starting points from Prusa's profiles, not tested with this design.
+
+ASSUMPTIONS (identical for all three designs)
+1 nL/min per gland, 150 glands per cm2, sweat at skin temperature (33 C), sweat-on-resin contact angle 60 degrees,
+sweat-on-skin 80 degrees, glands that are not under a groove are lost, the patch seals against the skin around the
+grooves, the same electrode behaviour, and the same ranges for the 2000 random patches as in V1.
+
+WHAT TO DO FIRST
+1. Print the test coupon and check it (print_test/EVALUATION.txt); adjust the CAD if it says so.
+2. Measure how a drop of salty water sits on your cured resin (PRINT_GUIDE.txt, section 6).
+3. Print patch and lid; all 16 holes, the vent and the wire holes must let light through.
+4. Bench test: lay the patch on a wet gel or tissue with dyed salt water and time when the chamber fills.
+5. Then the complete patch on skin.
+
+FILES
+PRINT_GUIDE.txt                      how to slice, print, wash, cure, treat and assemble
+design_notes.txt                     technical notes: printer research and sources, design rules, search, results
+print_test/                          test coupon and peg key (STL, 3MF, STEP), EVALUATION.txt, build_coupon.py
+cad/MFD_V2.FCStd, cad/Mask_V2.FCStd  FreeCAD model; every size is on the "Params" sheet; cad/build_v2.py rebuilds it
+export/                              STEP, IGES, STL and 3MF files (print-ready *_print), parameters.csv, README.txt,
+                                     VALIDATION.txt
+sim/                                 simulation; full comparison in results/v1_vs_v2.csv, charts in figures/cmp_*.png
+images/                              top view, skin side (V1 and V2), cross-section (V1 and V2), test coupon

@@ -1,0 +1,90 @@
+MFD V2 - printing and assembling on an Original Prusa SL1
+=========================================================
+Plain-language guide. Settings marked UNVERIFIED are starting points that nobody has tested with this design yet;
+the test coupon (step 1) is how you check them. Sources for the printer facts: design_notes.txt, sections 1 and 9.
+
+WHAT YOU PRINT
+  print_test/SL1_test_coupon + SL1_test_pegkey   first, to check your resin and settings (about 15 min)
+  export/MFD_V2_device_print                    the patch: 30 mm disc, 1 mm thick, grooves on the skin side
+  export/MFD_V2_lid_print                       the lid: 12 mm disc, 0.8 mm thick, holds the sensing chamber
+  export/MFD_V2_mask_print                      only if you deposit the electrodes through a mask
+Use the .3mf or the .stl, not both. The *_print files are already turned the right way up for printing.
+
+1  PRINT THE TEST COUPON FIRST
+Print the coupon and the peg key with exactly the resin and settings below, then follow print_test/EVALUATION.txt.
+It tells you whether the grooves, holes, ribs and peg fit come out right and which Params values to change.
+Print it in the middle of the build plate, where you will later print the patch: the LCD is not equally bright
+everywhere, so over-cure differs across the plate.
+
+2  ORIENTATION AND SUPPORTS (all parts)
+- Flat on the build plate. No supports. No pad. Do not tilt.
+- Patch: the flat top face (where the holes come out) lies on the build plate; the skin side with the grooves faces the
+  vat and is printed last. Lid: its top face (vent side) lies on the plate; the chamber faces the vat. Mask: flap down.
+- Why: every groove, pocket and recess then opens towards the vat while it is printed. Nothing is ever printed over
+  it, so no resin is trapped in it and no "roof" can cure shut over it, and no support touches the skin side.
+  Holes run straight up through the part, so only sideways over-cure acts on them. The face on the plate comes out
+  flat, which is what the lid is glued to. The over-exposed first layers squeeze holes at the plate face, so the CAD
+  widens every hole there (the "mouths", 4 px wider per side over the first 6 layers).
+
+3  SLICER (PrusaSlicer, printer profile Original Prusa SL1)
+- Layer height 0.025 mm. All depths in the design are whole 0.025 mm layers.
+- Supports: None. Pad: off. The object must sit at zero elevation on the plate.
+- Leave "absolute correction" and "elephant foot compensation" at 0 (the SL1 defaults). The CAD already makes every
+  cavity 1 pixel (0.047 mm) wider per side and every peg 1 pixel narrower; correcting in the slicer as well would
+  count it twice. (Alternative: set XYComp = 0 in the CAD and use absolute correction instead - never both.)
+- Do not hollow, scale or rotate the parts. Leave anti-aliasing (gamma correction) at the profile default.
+- Exposure (UNVERIFIED): use the resin's own SL1 profile at 0.025 mm. For "Prusa White ABS like @0.025" that is
+  5 s per layer, 30 s for the first layers, 10 fading layers. The first-layer time can stay: the hole mouths allow for
+  it. If the coupon shows grooves more than 1 pixel per side narrower than intended, shorten the layer exposure in
+  0.5 s steps before changing the CAD.
+- Unknown resin: start from the maker's settings for a 47 um-pixel LCD printer at 0.025 mm, print the coupon, adjust.
+
+4  REMOVE, WASH, FLUSH, DRY
+- Let the plate drip for a few minutes. Wash the parts on the plate in the CW1 (or a jar of IPA) for about 2 min.
+- Remove them with a thin, sharp scraper held almost flat against the plate. Start at an edge and work slowly: the
+  patch is only 1 mm thick and bends. Do not lever it up in one go.
+- Flush every hole: with a syringe (blunt needle, 25 G or finer) or a wash bottle, push IPA through each via of the
+  patch, the vent and the wire holes of the lid, from both sides. Brush the grooves gently with a soft brush.
+- Second short IPA bath, about 2 min. Total time in IPA under 10 min (longer soaking swells the resin and can crack it).
+- Blow every hole through with air, rinse briefly in water, let the parts dry completely.
+- Before curing, hold each part against a lamp: every via, the vent and the wire holes must show light. Clear a
+  blocked hole now with a fine wire and flush again; once cured, resin in a hole stays.
+
+5  CURE
+- Cure briefly and evenly: follow the resin's time (CW1: a few minutes), turn the part over halfway, no heating.
+- Lay thin parts flat on a glass plate while curing (or between two glass plates; 405 nm light passes through glass),
+  so the 1 mm patch and the 0.8 mm lid stay flat (UNVERIFIED suggestion). Over-curing makes thin parts brittle and
+  can warp them.
+
+6  WETTING (how well sweat wets the cured resin)
+The grooves pull sweat in by themselves (capillary action) for resin contact angles up to about 95 degrees with the
+SL1 tolerances; beyond that they only fill because the sweat glands push. To check: put a 2 - 5 uL drop of salty water
+(about 0.3 % salt) on the flat skin side of a spare print and photograph it from the side. Below 60 degrees is good,
+60 - 90 is fine, 90 - 95 works with little margin, above 95 needs a treatment:
+- oxygen plasma or UV-ozone of the skin side and the lid chamber (works for days, not permanently);
+- a trace of surfactant (e.g. 0.05 - 0.1 % Tween 20) dried into the grooves (changes the sweat slightly);
+- or a more water-friendly resin (published values for standard resins are around 50 degrees, tough or ABS-like
+  resins 85 - 90 degrees).
+
+7  ASSEMBLE
+a. Electrodes (before gluing): thread each electrode wire (up to 0.25 mm) through its wire hole from the lid top until
+   its end lies flat in its pocket, and seal the hole at the lid top with a small drop of epoxy. Then lay the lid
+   upside down, push the mask's plug into the chamber and deposit the electrode materials through the two windows
+   into the two pockets, over the wire ends.
+b. Glue (UNVERIFIED choice: slow two-part epoxy or a medical-grade cyanoacrylate): put a very small drop into each
+   of the two peg holes of the patch and a thin bead into the ring groove on the underside of the lid. Lower the lid
+   so the two pegs drop into the two holes, press it flat (a small weight) and let it cure. No glue may reach the
+   chamber or the vent; wipe off any excess at the lid edge. The glue in the peg holes locks the lid and seals them.
+c. Pad: an absorbent pad (thick filter paper or cotton, about 10 mm across) on the lid top, pressed onto the vent.
+   It has to take up all the sweat that passes the electrodes, about 30 uL per hour at the typical sweat rate, so it
+   must not be soaked through during a session; leave its middle uncovered so that it can dry.
+d. Skin: the groove side goes on the skin. Hold the patch with medical tape over its outer rim (top face) onto the skin
+   around it, or an adhesive film with a hole for the pad; no adhesive on the groove side.
+
+8  WHAT TO TEST, IN THIS ORDER
+1. The test coupon (print_test/EVALUATION.txt); change Params if needed and re-export (cad/export_v2.py).
+2. Patch and lid: all 16 vias, the vent and the wire holes open against a lamp; the lid sits flat on its pegs.
+3. Contact angle of salty water on your cured resin (section 6).
+4. Bench test before skin: lay the patch on a wet tissue or a soft agarose gel soaked in coloured salt water,
+   feed it slowly, and time when the chamber first fills under the electrodes and when liquid reaches the pad.
+5. Then a test on skin.

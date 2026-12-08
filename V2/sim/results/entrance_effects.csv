@@ -1,0 +1,5 @@
+case,element,U_m_s,Re,L_entrance_mm,L_mm,dP_fully_dev_Pa,dP_inertial_Hagenbach_Pa,dP_Stokes_end_Pa,end_over_fd
+baseline,trunk at via (whole unit flow),8.84587e-06,0.00199461,0.105239,0.85,0.00761335,4.86467e-08,0,6.38965e-06
+baseline,via,2.86042e-06,0.00179252,0.292478,0.9,0.000276745,5.08666e-09,8.55836e-05,0.309269
+"max (5 nL/min, 250/cm2)",trunk at via (whole unit flow),7.37156e-05,0.0166218,0.105241,0.85,0.0634446,3.37824e-06,0,5.32471e-05
+"max (5 nL/min, 250/cm2)",via,2.38369e-05,0.0149376,0.292482,0.9,0.00230621,3.5324e-07,0.000713197,0.309404

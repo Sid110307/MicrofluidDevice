@@ -1,0 +1,361 @@
+case,E_uL_min,Q_uL_min,t_first_min,Na_bias
+no evaporation,0,0.005,7169.08,0
+no evaporation,0,0.00524834,6829.86,0
+no evaporation,0,0.00550901,6506.69,0
+no evaporation,0,0.00578263,6198.81,0
+no evaporation,0,0.00606983,5905.5,0
+no evaporation,0,0.00637131,5626.07,0
+no evaporation,0,0.00668775,5359.86,0
+no evaporation,0,0.00701991,5106.24,0
+no evaporation,0,0.00736857,4864.63,0
+no evaporation,0,0.00773455,4634.45,0
+no evaporation,0,0.00811871,4415.16,0
+no evaporation,0,0.00852194,4206.25,0
+no evaporation,0,0.0089452,4007.22,0
+no evaporation,0,0.00938949,3817.61,0
+no evaporation,0,0.00985584,3636.97,0
+no evaporation,0,0.0103454,3464.88,0
+no evaporation,0,0.0108592,3300.93,0
+no evaporation,0,0.0113985,3144.74,0
+no evaporation,0,0.0119647,2995.94,0
+no evaporation,0,0.0125589,2854.18,0
+no evaporation,0,0.0131827,2719.13,0
+no evaporation,0,0.0138374,2590.47,0
+no evaporation,0,0.0145247,2467.89,0
+no evaporation,0,0.0152461,2351.12,0
+no evaporation,0,0.0160033,2239.87,0
+no evaporation,0,0.0167982,2133.89,0
+no evaporation,0,0.0176325,2032.92,0
+no evaporation,0,0.0185083,1936.72,0
+no evaporation,0,0.0194275,1845.08,0
+no evaporation,0,0.0203924,1757.78,0
+no evaporation,0,0.0214053,1674.61,0
+no evaporation,0,0.0224684,1595.37,0
+no evaporation,0,0.0235843,1519.88,0
+no evaporation,0,0.0247557,1447.96,0
+no evaporation,0,0.0259853,1379.45,0
+no evaporation,0,0.0272759,1314.18,0
+no evaporation,0,0.0286306,1252,0
+no evaporation,0,0.0300526,1192.75,0
+no evaporation,0,0.0315452,1136.32,0
+no evaporation,0,0.033112,1082.55,0
+no evaporation,0,0.0347566,1031.33,0
+no evaporation,0,0.0364829,982.527,0
+no evaporation,0,0.0382949,936.036,0
+no evaporation,0,0.0401969,891.746,0
+no evaporation,0,0.0421933,849.551,0
+no evaporation,0,0.044289,809.352,0
+no evaporation,0,0.0464887,771.056,0
+no evaporation,0,0.0487977,734.572,0
+no evaporation,0,0.0512213,699.814,0
+no evaporation,0,0.0537653,666.701,0
+no evaporation,0,0.0564357,635.154,0
+no evaporation,0,0.0592387,605.1,0
+no evaporation,0,0.062181,576.469,0
+no evaporation,0,0.0652693,549.192,0
+no evaporation,0,0.0685111,523.206,0
+no evaporation,0,0.0719138,498.449,0
+no evaporation,0,0.0754856,474.864,0
+no evaporation,0,0.0792348,452.395,0
+no evaporation,0,0.0831701,430.989,0
+no evaporation,0,0.087301,410.595,0
+no evaporation,0,0.091637,391.167,0
+no evaporation,0,0.0961884,372.658,0
+no evaporation,0,0.100966,355.025,0
+no evaporation,0,0.10598,338.226,0
+no evaporation,0,0.111244,322.222,0
+no evaporation,0,0.116769,306.976,0
+no evaporation,0,0.122569,292.45,0
+no evaporation,0,0.128657,278.613,0
+no evaporation,0,0.135047,265.429,0
+no evaporation,0,0.141754,252.87,0
+no evaporation,0,0.148795,240.905,0
+no evaporation,0,0.156185,229.506,0
+no evaporation,0,0.163942,218.646,0
+no evaporation,0,0.172085,208.301,0
+no evaporation,0,0.180632,198.444,0
+no evaporation,0,0.189603,189.055,0
+no evaporation,0,0.19902,180.109,0
+no evaporation,0,0.208905,171.587,0
+no evaporation,0,0.219281,163.468,0
+no evaporation,0,0.230172,155.733,0
+no evaporation,0,0.241604,148.364,0
+no evaporation,0,0.253604,141.344,0
+no evaporation,0,0.2662,134.656,0
+no evaporation,0,0.279421,128.284,0
+no evaporation,0,0.293299,122.214,0
+no evaporation,0,0.307867,116.431,0
+no evaporation,0,0.323158,110.922,0
+no evaporation,0,0.339208,105.674,0
+no evaporation,0,0.356056,100.674,0
+no evaporation,0,0.37374,95.9099,0
+no evaporation,0,0.392303,91.3718,0
+no evaporation,0,0.411787,87.0483,0
+no evaporation,0,0.43224,82.9294,0
+no evaporation,0,0.453708,79.0054,0
+no evaporation,0,0.476242,75.2671,0
+no evaporation,0,0.499896,71.7057,0
+no evaporation,0,0.524724,68.3128,0
+no evaporation,0,0.550786,65.0804,0
+no evaporation,0,0.578142,62.001,0
+no evaporation,0,0.606857,59.0673,0
+no evaporation,0,0.636998,56.2724,0
+no evaporation,0,0.668636,53.6097,0
+no evaporation,0,0.701845,51.073,0
+no evaporation,0,0.736704,48.6564,0
+no evaporation,0,0.773294,46.3541,0
+no evaporation,0,0.811702,44.1608,0
+no evaporation,0,0.852017,42.0712,0
+no evaporation,0,0.894334,40.0805,0
+no evaporation,0,0.938753,38.184,0
+no evaporation,0,0.985379,36.3773,0
+no evaporation,0,1.03432,34.656,0
+no evaporation,0,1.08569,33.0162,0
+no evaporation,0,1.13962,31.4539,0
+no evaporation,0,1.19622,29.9656,0
+no evaporation,0,1.25563,28.5477,0
+no evaporation,0,1.31799,27.1969,0
+no evaporation,0,1.38345,25.9101,0
+no evaporation,0,1.45217,24.6841,0
+no evaporation,0,1.52429,23.5161,0
+no evaporation,0,1.6,22.4034,0
+D0.5 mm lid vent (8 nL/min),0.00801771,0.005,nan,nan
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00524834,nan,nan
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00550901,nan,nan
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00578263,nan,nan
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00606983,nan,nan
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00637131,nan,nan
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00668775,nan,nan
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00701991,nan,nan
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00736857,nan,nan
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00773455,nan,nan
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00811871,354915,79.3855
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00852194,71089.1,15.9008
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0089452,38647.6,8.64449
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00938949,26130.6,5.84476
+D0.5 mm lid vent (8 nL/min),0.00801771,0.00985584,19501,4.36189
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0103454,15399.9,3.44456
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0108592,12615.1,2.82168
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0113985,10602.6,2.37153
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0119647,9081.8,2.03137
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0125589,7893.37,1.76555
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0131827,6940.1,1.55232
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0138374,6159.3,1.37768
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0145247,5508.75,1.23217
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0152461,4958.97,1.1092
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0160033,4488.74,1.00402
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0167982,4082.4,0.913131
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0176325,3728.15,0.833894
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0185083,3416.92,0.76428
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0194275,3141.63,0.702704
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0203924,2896.66,0.647911
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0214053,2677.52,0.598893
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0224684,2480.53,0.554832
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0235843,2302.71,0.515057
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0247557,2141.56,0.479012
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0259853,1995.01,0.446233
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0272759,1861.31,0.416328
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0286306,1738.98,0.388966
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0300526,1626.75,0.363864
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0315452,1523.55,0.34078
+D0.5 mm lid vent (8 nL/min),0.00801771,0.033112,1428.43,0.319503
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0347566,1340.57,0.299852
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0364829,1259.27,0.281668
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0382949,1183.91,0.26481
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0401969,1113.93,0.249158
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0421933,1048.86,0.234603
+D0.5 mm lid vent (8 nL/min),0.00801771,0.044289,988.258,0.221048
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0464887,931.751,0.208409
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0487977,878.995,0.196609
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0512213,829.685,0.18558
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0537653,783.546,0.17526
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0564357,740.332,0.165594
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0592387,699.818,0.156532
+D0.5 mm lid vent (8 nL/min),0.00801771,0.062181,661.803,0.148029
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0652693,626.103,0.140043
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0685111,592.551,0.132539
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0719138,560.995,0.12548
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0754856,531.295,0.118837
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0792348,503.326,0.112581
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0831701,476.969,0.106686
+D0.5 mm lid vent (8 nL/min),0.00801771,0.087301,452.118,0.101127
+D0.5 mm lid vent (8 nL/min),0.00801771,0.091637,428.674,0.0958835
+D0.5 mm lid vent (8 nL/min),0.00801771,0.0961884,406.546,0.090934
+D0.5 mm lid vent (8 nL/min),0.00801771,0.100966,385.65,0.0862601
+D0.5 mm lid vent (8 nL/min),0.00801771,0.10598,365.908,0.0818444
+D0.5 mm lid vent (8 nL/min),0.00801771,0.111244,347.25,0.077671
+D0.5 mm lid vent (8 nL/min),0.00801771,0.116769,329.607,0.0737249
+D0.5 mm lid vent (8 nL/min),0.00801771,0.122569,312.92,0.0699923
+D0.5 mm lid vent (8 nL/min),0.00801771,0.128657,297.129,0.0664603
+D0.5 mm lid vent (8 nL/min),0.00801771,0.135047,282.182,0.0631171
+D0.5 mm lid vent (8 nL/min),0.00801771,0.141754,268.03,0.0599515
+D0.5 mm lid vent (8 nL/min),0.00801771,0.148795,254.625,0.0569532
+D0.5 mm lid vent (8 nL/min),0.00801771,0.156185,241.925,0.0541125
+D0.5 mm lid vent (8 nL/min),0.00801771,0.163942,229.889,0.0514204
+D0.5 mm lid vent (8 nL/min),0.00801771,0.172085,218.48,0.0488685
+D0.5 mm lid vent (8 nL/min),0.00801771,0.180632,207.662,0.0464487
+D0.5 mm lid vent (8 nL/min),0.00801771,0.189603,197.402,0.0441539
+D0.5 mm lid vent (8 nL/min),0.00801771,0.19902,187.669,0.0419769
+D0.5 mm lid vent (8 nL/min),0.00801771,0.208905,178.435,0.0399114
+D0.5 mm lid vent (8 nL/min),0.00801771,0.219281,169.672,0.0379513
+D0.5 mm lid vent (8 nL/min),0.00801771,0.230172,161.353,0.0360907
+D0.5 mm lid vent (8 nL/min),0.00801771,0.241604,153.457,0.0343244
+D0.5 mm lid vent (8 nL/min),0.00801771,0.253604,145.958,0.0326472
+D0.5 mm lid vent (8 nL/min),0.00801771,0.2662,138.838,0.0310545
+D0.5 mm lid vent (8 nL/min),0.00801771,0.279421,132.074,0.0295416
+D0.5 mm lid vent (8 nL/min),0.00801771,0.293299,125.649,0.0281045
+D0.5 mm lid vent (8 nL/min),0.00801771,0.307867,119.545,0.0267391
+D0.5 mm lid vent (8 nL/min),0.00801771,0.323158,113.744,0.0254417
+D0.5 mm lid vent (8 nL/min),0.00801771,0.339208,108.232,0.0242088
+D0.5 mm lid vent (8 nL/min),0.00801771,0.356056,102.993,0.0230369
+D0.5 mm lid vent (8 nL/min),0.00801771,0.37374,98.0126,0.0219229
+D0.5 mm lid vent (8 nL/min),0.00801771,0.392303,93.2781,0.020864
+D0.5 mm lid vent (8 nL/min),0.00801771,0.411787,88.7768,0.0198571
+D0.5 mm lid vent (8 nL/min),0.00801771,0.43224,84.4968,0.0188998
+D0.5 mm lid vent (8 nL/min),0.00801771,0.453708,80.4267,0.0179894
+D0.5 mm lid vent (8 nL/min),0.00801771,0.476242,76.556,0.0171236
+D0.5 mm lid vent (8 nL/min),0.00801771,0.499896,72.8745,0.0163002
+D0.5 mm lid vent (8 nL/min),0.00801771,0.524724,69.3728,0.0155169
+D0.5 mm lid vent (8 nL/min),0.00801771,0.550786,66.0418,0.0147719
+D0.5 mm lid vent (8 nL/min),0.00801771,0.578142,62.8729,0.0140631
+D0.5 mm lid vent (8 nL/min),0.00801771,0.606857,59.8581,0.0133887
+D0.5 mm lid vent (8 nL/min),0.00801771,0.636998,56.9897,0.0127472
+D0.5 mm lid vent (8 nL/min),0.00801771,0.668636,54.2604,0.0121367
+D0.5 mm lid vent (8 nL/min),0.00801771,0.701845,51.6632,0.0115558
+D0.5 mm lid vent (8 nL/min),0.00801771,0.736704,49.1918,0.011003
+D0.5 mm lid vent (8 nL/min),0.00801771,0.773294,46.8398,0.0104769
+D0.5 mm lid vent (8 nL/min),0.00801771,0.811702,44.6013,0.0099762
+D0.5 mm lid vent (8 nL/min),0.00801771,0.852017,42.4709,0.00949967
+D0.5 mm lid vent (8 nL/min),0.00801771,0.894334,40.4431,0.0090461
+D0.5 mm lid vent (8 nL/min),0.00801771,0.938753,38.513,0.00861438
+D0.5 mm lid vent (8 nL/min),0.00801771,0.985379,36.6757,0.00820343
+D0.5 mm lid vent (8 nL/min),0.00801771,1.03432,34.9267,0.00781223
+D0.5 mm lid vent (8 nL/min),0.00801771,1.08569,33.2618,0.00743983
+D0.5 mm lid vent (8 nL/min),0.00801771,1.13962,31.6768,0.0070853
+D0.5 mm lid vent (8 nL/min),0.00801771,1.19622,30.1678,0.00674778
+D0.5 mm lid vent (8 nL/min),0.00801771,1.25563,28.7312,0.00642644
+D0.5 mm lid vent (8 nL/min),0.00801771,1.31799,27.3634,0.0061205
+D0.5 mm lid vent (8 nL/min),0.00801771,1.38345,26.0611,0.00582921
+D0.5 mm lid vent (8 nL/min),0.00801771,1.45217,24.8211,0.00555186
+D0.5 mm lid vent (8 nL/min),0.00801771,1.52429,23.6404,0.00528777
+D0.5 mm lid vent (8 nL/min),0.00801771,1.6,22.5162,0.00503631
+two open electrode pipes (20 nL/min),0.0204131,0.005,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00524834,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00550901,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00578263,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00606983,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00637131,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00668775,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00701991,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00736857,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00773455,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00811871,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00852194,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0089452,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00938949,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.00985584,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0103454,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0108592,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0113985,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0119647,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0125589,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0131827,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0138374,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0145247,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0152461,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0160033,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0167982,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0176325,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0185083,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0194275,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0203924,nan,nan
+two open electrode pipes (20 nL/min),0.0204131,0.0214053,36128.4,20.5742
+two open electrode pipes (20 nL/min),0.0204131,0.0224684,17440.4,9.93188
+two open electrode pipes (20 nL/min),0.0204131,0.0235843,11303.2,6.43691
+two open electrode pipes (20 nL/min),0.0204131,0.0247557,8254.31,4.70063
+two open electrode pipes (20 nL/min),0.0204131,0.0259853,6432.92,3.6634
+two open electrode pipes (20 nL/min),0.0204131,0.0272759,5223.15,2.97446
+two open electrode pipes (20 nL/min),0.0204131,0.0286306,4362.07,2.48409
+two open electrode pipes (20 nL/min),0.0204131,0.0300526,3718.59,2.11765
+two open electrode pipes (20 nL/min),0.0204131,0.0315452,3219.99,1.83371
+two open electrode pipes (20 nL/min),0.0204131,0.033112,2822.71,1.60747
+two open electrode pipes (20 nL/min),0.0204131,0.0347566,2499.07,1.42316
+two open electrode pipes (20 nL/min),0.0204131,0.0364829,2230.61,1.27028
+two open electrode pipes (20 nL/min),0.0204131,0.0382949,2004.58,1.14156
+two open electrode pipes (20 nL/min),0.0204131,0.0401969,1811.86,1.03181
+two open electrode pipes (20 nL/min),0.0204131,0.0421933,1645.77,0.937229
+two open electrode pipes (20 nL/min),0.0204131,0.044289,1501.32,0.854967
+two open electrode pipes (20 nL/min),0.0204131,0.0464887,1374.67,0.782842
+two open electrode pipes (20 nL/min),0.0204131,0.0487977,1262.85,0.719161
+two open electrode pipes (20 nL/min),0.0204131,0.0512213,1163.5,0.662586
+two open electrode pipes (20 nL/min),0.0204131,0.0537653,1074.75,0.612045
+two open electrode pipes (20 nL/min),0.0204131,0.0564357,995.08,0.566674
+two open electrode pipes (20 nL/min),0.0204131,0.0592387,923.24,0.525763
+two open electrode pipes (20 nL/min),0.0204131,0.062181,858.205,0.488727
+two open electrode pipes (20 nL/min),0.0204131,0.0652693,799.117,0.455078
+two open electrode pipes (20 nL/min),0.0204131,0.0685111,745.257,0.424406
+two open electrode pipes (20 nL/min),0.0204131,0.0719138,696.017,0.396365
+two open electrode pipes (20 nL/min),0.0204131,0.0754856,650.876,0.370658
+two open electrode pipes (20 nL/min),0.0204131,0.0792348,609.391,0.347033
+two open electrode pipes (20 nL/min),0.0204131,0.0831701,571.177,0.325272
+two open electrode pipes (20 nL/min),0.0204131,0.087301,535.902,0.305184
+two open electrode pipes (20 nL/min),0.0204131,0.091637,503.277,0.286604
+two open electrode pipes (20 nL/min),0.0204131,0.0961884,473.049,0.26939
+two open electrode pipes (20 nL/min),0.0204131,0.100966,444.993,0.253413
+two open electrode pipes (20 nL/min),0.0204131,0.10598,418.914,0.238562
+two open electrode pipes (20 nL/min),0.0204131,0.111244,394.638,0.224737
+two open electrode pipes (20 nL/min),0.0204131,0.116769,372.008,0.21185
+two open electrode pipes (20 nL/min),0.0204131,0.122569,350.889,0.199823
+two open electrode pipes (20 nL/min),0.0204131,0.128657,331.155,0.188585
+two open electrode pipes (20 nL/min),0.0204131,0.135047,312.695,0.178072
+two open electrode pipes (20 nL/min),0.0204131,0.141754,295.41,0.168229
+two open electrode pipes (20 nL/min),0.0204131,0.148795,279.209,0.159003
+two open electrode pipes (20 nL/min),0.0204131,0.156185,264.012,0.150348
+two open electrode pipes (20 nL/min),0.0204131,0.163942,249.743,0.142223
+two open electrode pipes (20 nL/min),0.0204131,0.172085,236.335,0.134587
+two open electrode pipes (20 nL/min),0.0204131,0.180632,223.728,0.127408
+two open electrode pipes (20 nL/min),0.0204131,0.189603,211.864,0.120652
+two open electrode pipes (20 nL/min),0.0204131,0.19902,200.694,0.11429
+two open electrode pipes (20 nL/min),0.0204131,0.208905,190.169,0.108297
+two open electrode pipes (20 nL/min),0.0204131,0.219281,180.247,0.102646
+two open electrode pipes (20 nL/min),0.0204131,0.230172,170.888,0.0973168
+two open electrode pipes (20 nL/min),0.0204131,0.241604,162.056,0.0922871
+two open electrode pipes (20 nL/min),0.0204131,0.253604,153.717,0.0875381
+two open electrode pipes (20 nL/min),0.0204131,0.2662,145.839,0.083052
+two open electrode pipes (20 nL/min),0.0204131,0.279421,138.395,0.0788125
+two open electrode pipes (20 nL/min),0.0204131,0.293299,131.356,0.0748044
+two open electrode pipes (20 nL/min),0.0204131,0.307867,124.7,0.0710135
+two open electrode pipes (20 nL/min),0.0204131,0.323158,118.401,0.0674268
+two open electrode pipes (20 nL/min),0.0204131,0.339208,112.44,0.064032
+two open electrode pipes (20 nL/min),0.0204131,0.356056,106.796,0.0608179
+two open electrode pipes (20 nL/min),0.0204131,0.37374,101.451,0.0577739
+two open electrode pipes (20 nL/min),0.0204131,0.392303,96.3872,0.0548902
+two open electrode pipes (20 nL/min),0.0204131,0.411787,91.5885,0.0521575
+two open electrode pipes (20 nL/min),0.0204131,0.43224,87.04,0.0495672
+two open electrode pipes (20 nL/min),0.0204131,0.453708,82.7275,0.0471113
+two open electrode pipes (20 nL/min),0.0204131,0.476242,78.6377,0.0447823
+two open electrode pipes (20 nL/min),0.0204131,0.499896,74.7584,0.0425731
+two open electrode pipes (20 nL/min),0.0204131,0.524724,71.0779,0.0404771
+two open electrode pipes (20 nL/min),0.0204131,0.550786,67.5852,0.0384882
+two open electrode pipes (20 nL/min),0.0204131,0.578142,64.2702,0.0366004
+two open electrode pipes (20 nL/min),0.0204131,0.606857,61.1233,0.0348083
+two open electrode pipes (20 nL/min),0.0204131,0.636998,58.1354,0.0331067
+two open electrode pipes (20 nL/min),0.0204131,0.668636,55.2979,0.0314908
+two open electrode pipes (20 nL/min),0.0204131,0.701845,52.603,0.0299562
+two open electrode pipes (20 nL/min),0.0204131,0.736704,50.043,0.0284983
+two open electrode pipes (20 nL/min),0.0204131,0.773294,47.6109,0.0271133
+two open electrode pipes (20 nL/min),0.0204131,0.811702,45.3,0.0257973
+two open electrode pipes (20 nL/min),0.0204131,0.852017,43.1039,0.0245467
+two open electrode pipes (20 nL/min),0.0204131,0.894334,41.0167,0.023358
+two open electrode pipes (20 nL/min),0.0204131,0.938753,39.0328,0.0222282
+two open electrode pipes (20 nL/min),0.0204131,0.985379,37.1468,0.0211542
+two open electrode pipes (20 nL/min),0.0204131,1.03432,35.3537,0.0201331
+two open electrode pipes (20 nL/min),0.0204131,1.08569,33.6488,0.0191622
+two open electrode pipes (20 nL/min),0.0204131,1.13962,32.0276,0.018239
+two open electrode pipes (20 nL/min),0.0204131,1.19622,30.4859,0.017361
+two open electrode pipes (20 nL/min),0.0204131,1.25563,29.0195,0.0165259
+two open electrode pipes (20 nL/min),0.0204131,1.31799,27.6248,0.0157317
+two open electrode pipes (20 nL/min),0.0204131,1.38345,26.2981,0.0149761
+two open electrode pipes (20 nL/min),0.0204131,1.45217,25.036,0.0142574
+two open electrode pipes (20 nL/min),0.0204131,1.52429,23.8353,0.0135736
+two open electrode pipes (20 nL/min),0.0204131,1.6,22.6929,0.0129231

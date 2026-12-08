@@ -1,0 +1,99 @@
+quantity,value,unit,note
+V_device,44.97315862,uL,gmsh fused fluid volume without electrode pipes
+V_channels,18.7001954,uL,40 grooves + inner channels + connector
+V_reservoir,26.28758816,uL,incl. recess
+R_channel_end_inlet,94.97283238,Pa s/mm3,GCI 0.029 %
+R_channel_HP_sum,90.81576125,Pa s/mm3,groove 8.25 mm + inner channel to wall
+junction_excess_loss,4.036601816,Pa s/mm3,GCI 0.71 %
+exit_loss,0.1134595517,Pa s/mm3,inner channel exit into reservoir
+pmax_over_Q_distributed,51.58370307,Pa s/mm3,GCI 0.092 %
+Rprime_groove_rel_err,9.762906243e-05,-,vs exact half-disc
+Rprime_ic_rel_err,1.431260546e-05,-,vs exact circle
+duct3d_max_rel_err,5.481715975e-05,-,straight circle/half-disc ducts
+wss_groove_wall_mean_at_0.5ulmin,0.1094703064,mPa,groove wall
+wss_skin_mean_at_0.5ulmin,0.1168476321,mPa,skin side
+wss_ic_wall_mean_at_0.5ulmin,0.03492988014,mPa,inner channel
+wss_junction_max_at_0.5ulmin,0.4957130757,mPa,junction peak (singular edge)
+p_regular_channel_0.5ulmin_open,10.12432986,mPa,closed groove end
+p_connector_mid_0.5ulmin_open,46.02405008,mPa,device maximum
+Q_end_over_regular_open,2.22926645,-,channels 0 and 39
+p_regular_channel_0.5ulmin_sector,10.53555481,mPa,closed groove end
+p_connector_mid_0.5ulmin_sector,22.71125917,mPa,device maximum
+Q_end_over_regular_sector,1.400643346,-,channels 0 and 39
+reservoir_inlet_p_spread_over_channel_dp,0.0319186141,-,fine mesh
+dead_volume_lt1pct_open,0.1098430568,-,speed < 0.01 U_top
+dead_volume_lt10pct_open,0.3601782541,-,speed < 0.1 U_top
+recess_speed_over_Utop_open,0.007906222687,-,
+dead_volume_lt1pct_wick,0.0009034176061,-,speed < 0.01 U_top
+dead_volume_lt10pct_wick,0.01705148218,-,speed < 0.1 U_top
+recess_speed_over_Utop_wick,0.305791683,-,
+channel_tau_0.5ulmin,37.65382422,min,V_channel/Q_channel
+channel_t90_over_tau_skin_Q0.05,2.574729475,-,distributed inflow; CSTR 2.303
+channel_t90_over_tau_end_Q0.05,2.241400378,-,outer-end inlet
+channel_t90_over_tau_skin_Q0.15,2.33149894,-,distributed inflow; CSTR 2.303
+channel_t90_over_tau_end_Q0.15,1.721711273,-,outer-end inlet
+channel_t90_over_tau_skin_Q0.5,2.197120202,-,distributed inflow; CSTR 2.303
+channel_t90_over_tau_end_Q0.5,1.374766558,-,outer-end inlet
+channel_t90_over_tau_skin_Q1.5,2.150158988,-,distributed inflow; CSTR 2.303
+channel_t90_over_tau_end_Q1.5,1.229436938,-,outer-end inlet
+channel_t90_over_tau_skin_Q5,2.140775059,-,distributed inflow; CSTR 2.303
+channel_t90_over_tau_end_Q5,1.148511957,-,outer-end inlet
+electrode_t90_over_tau_open_Q0.05,2.409551272,-,tau = 525.8 min; CSTR 2.303
+electrode_t90_min_open_Q0.05,1266.82583,min,step at reservoir inlets
+electrode_t90_min_chain_open_Q0.05,1896.101023,min,step at skin
+electrode_age_over_tau_open_Q0.05,1.064688079,-,steady mean age
+electrode_t90_over_tau_wick_Q0.05,2.315620904,-,tau = 525.8 min; CSTR 2.303
+electrode_t90_min_wick_Q0.05,1217.441773,min,step at reservoir inlets
+electrode_t90_min_chain_wick_Q0.05,1852.933085,min,step at skin
+electrode_age_over_tau_wick_Q0.05,1.024324192,-,steady mean age
+electrode_t90_over_tau_open_Q0.15,2.6293082,-,tau = 175.3 min; CSTR 2.303
+electrode_t90_min_open_Q0.15,460.7878077,min,step at reservoir inlets
+electrode_t90_min_chain_open_Q0.15,642.8276485,min,step at skin
+electrode_age_over_tau_open_Q0.15,1.189398275,-,steady mean age
+electrode_t90_over_tau_wick_Q0.15,2.339786776,-,tau = 175.3 min; CSTR 2.303
+electrode_t90_min_wick_Q0.15,410.0490078,min,step at reservoir inlets
+electrode_t90_min_chain_wick_Q0.15,597.9047593,min,step at skin
+electrode_age_over_tau_wick_Q0.15,1.066774896,-,steady mean age
+electrode_t90_over_tau_open_Q0.5,3.429547353,-,tau = 52.6 min; CSTR 2.303
+electrode_t90_min_open_Q0.5,180.3090568,min,step at reservoir inlets
+electrode_t90_min_chain_open_Q0.5,228.7932325,min,step at skin
+electrode_age_over_tau_open_Q0.5,1.599957089,-,steady mean age
+electrode_t90_over_tau_wick_Q0.5,2.410095889,-,tau = 52.6 min; CSTR 2.303
+electrode_t90_min_wick_Q0.5,126.7112163,min,step at reservoir inlets
+electrode_t90_min_chain_wick_Q0.5,180.1118663,min,step at skin
+electrode_age_over_tau_wick_Q0.5,1.17661881,-,steady mean age
+electrode_t90_over_tau_open_Q1.5,5.6591276,-,tau = 17.5 min; CSTR 2.303
+electrode_t90_min_open_Q1.5,99.17654385,min,step at reservoir inlets
+electrode_t90_min_chain_open_Q1.5,113.6268324,min,step at skin
+electrode_age_over_tau_open_Q1.5,2.639721746,-,steady mean age
+electrode_t90_over_tau_wick_Q1.5,2.517293629,-,tau = 17.5 min; CSTR 2.303
+electrode_t90_min_wick_Q1.5,44.11571882,min,step at reservoir inlets
+electrode_t90_min_chain_wick_Q1.5,61.74772235,min,step at skin
+electrode_age_over_tau_wick_Q1.5,1.33579472,-,steady mean age
+electrode_t90_over_tau_open_Q5,11.86954274,-,tau = 5.3 min; CSTR 2.303
+electrode_t90_min_open_Q5,62.40433027,min,step at reservoir inlets
+electrode_t90_min_chain_open_Q5,66.48064122,min,step at skin
+electrode_age_over_tau_open_Q5,5.39136577,-,steady mean age
+electrode_t90_over_tau_wick_Q5,2.65835617,-,tau = 5.3 min; CSTR 2.303
+electrode_t90_min_wick_Q5,13.97635444,min,step at reservoir inlets
+electrode_t90_min_chain_wick_Q5,19.24738703,min,step at skin
+electrode_age_over_tau_wick_Q5,1.51487515,-,steady mean age
+electrode_t90_mesh_change_open,-7.692440363e-05,-,fine vs coarse at 0.5 uL/min
+electrode_t90_mesh_change_wick,-0.000350625235,-,fine vs coarse at 0.5 uL/min
+taylor_Deff_rel_err_circle_gal_h0.0357,0.001496099904,-,vs Aris
+taylor_Deff_rel_err_circle_supg_h0.0357,0.01948547284,-,vs Aris
+taylor_Deff_rel_err_half_gal_h0.0357,-0.003922590498,-,vs Aris
+taylor_Deff_rel_err_half_supg_h0.0357,0.02420461428,-,vs Aris
+taylor_Deff_rel_err_circle_gal_h0.045,0.001515374007,-,vs Aris
+taylor_Deff_rel_err_circle_supg_h0.045,0.03217735665,-,vs Aris
+taylor_Deff_rel_err_half_gal_h0.045,-0.02658296148,-,vs Aris
+taylor_Deff_rel_err_half_supg_h0.045,-0.007613450511,-,vs Aris
+transport_constant_state_electrode_max_dev,0.0004263279845,-,c_in = 1 test
+buoyant_over_forced_speed_open_flat_g_-z_t0.3,9.754627469,-,volume mean
+buoyant_over_forced_speed_open_upright_g_-x_t0.3,236.8088371,-,volume mean
+buoyant_over_forced_speed_open_flat_g_-z_t1,8.085767827,-,volume mean
+buoyant_over_forced_speed_open_upright_g_-x_t1,217.0331857,-,volume mean
+buoyant_over_forced_speed_wick_flat_g_-z_t0.3,5.483584426,-,volume mean
+buoyant_over_forced_speed_wick_upright_g_-x_t0.3,138.8716473,-,volume mean
+buoyant_over_forced_speed_wick_flat_g_-z_t1,3.887456887,-,volume mean
+buoyant_over_forced_speed_wick_upright_g_-x_t1,107.6792022,-,volume mean

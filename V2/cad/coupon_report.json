@@ -1,0 +1,67 @@
+{
+ "coupon": {
+  "valid": true,
+  "solids": 1,
+  "volume": 1377.039912545117,
+  "faces": 1148,
+  "bbox": [
+   -2.220446049250313e-16,
+   -2.220446049250313e-16,
+   -5.786590282462478e-17,
+   44.0,
+   32.0,
+   1.0000000000000007
+  ],
+  "bop": "ok"
+ },
+ "pegkey": {
+  "valid": true,
+  "solids": 1,
+  "volume": 31.376924375556104,
+  "faces": 12,
+  "bbox": [
+   -2.220446049250313e-16,
+   -2.220446049250313e-16,
+   0.0,
+   8.0,
+   5.0,
+   1.1
+  ],
+  "bop": "ok"
+ },
+ "removed_volume": 30.101680108472692,
+ "tool_volume_in_plate": 30.101680069724605,
+ "open_points": [
+  100,
+  100
+ ],
+ "solid_points": [
+  10,
+  10
+ ],
+ "sizes": {
+  "coupon_mm": [
+   44.0,
+   32.0,
+   1.0
+  ],
+  "params_from": "cad/MFD_V2.FCStd",
+  "XYComp": 0.04725,
+  "PlateGrow": 0.189,
+  "PlateDepth": 0.15000000000000002
+ },
+ "SL1_test_coupon_mesh": {
+  "facets": 37442,
+  "solid": true,
+  "nonmanifold": false,
+  "components": 1,
+  "volume": 1377.05224609375
+ },
+ "SL1_test_pegkey_mesh": {
+  "facets": 684,
+  "solid": true,
+  "nonmanifold": false,
+  "components": 1,
+  "volume": 31.374486923217773
+ }
+}

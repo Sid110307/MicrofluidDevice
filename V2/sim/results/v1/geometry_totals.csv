@@ -1,0 +1,12 @@
+quantity,value,unit
+total sweat path (grooves+inner+connector+reservoir+recess),44.9904,uL
+channels only (grooves+inner+connector),21.0014,uL
+dead volume before electrodes wet (channels + reservoir ring r>R_el),35.8454,uL
+skin-open (gland-capturing) area,119.937,mm2
+skin contact disc area,660.52,mm2
+"resin wetted area, channels",242.295,mm2
+"resin wetted area, reservoir floor+wall+recess",52.5284,mm2
+lid area over reservoir,44.1786,mm2
+groove pitch at tip / outer end,0.544 / 1.562,mm
+inner channel length (groove tip to reservoir wall),1.04607,mm
+inner channel exit height above skin,0.749927,mm

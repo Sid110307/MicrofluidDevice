@@ -1,0 +1,5 @@
+case,element,U_m_s,Re,L_entrance_mm,L_mm,dP_fully_dev_Pa,dP_inertial_Hagenbach_Pa,dP_Stokes_end_Pa,end_over_fd
+baseline,groove,1.46877e-06,0.000416587,0.132377,8.32878,0.00632603,1.34116e-09,0,2.12007e-07
+baseline,inner channel,7.34386e-07,0.000340897,0.21665,1.04607,0.000150509,3.35291e-10,2.96633e-05,0.197089
+"max (5 nL/min, 250/cm2)",groove,1.22398e-05,0.00347156,0.132377,8.32878,0.0527169,9.31363e-08,0,1.76672e-06
+"max (5 nL/min, 250/cm2)",inner channel,6.11989e-06,0.00284081,0.21665,1.04607,0.00125424,2.32841e-08,0.000247194,0.197105
