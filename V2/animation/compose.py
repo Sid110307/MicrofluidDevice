@@ -1,8 +1,7 @@
 """HUD overlay and encoding for the frames rendered by build_anim.py.
 
 python compose.py FRAMES_DIR [--only f1,f2,...] [--out DIR]
-Writes mfd_v2_flow.mp4 (H.264, 1920x1080, 30 fps), mfd_v2_flow_whatsapp.mp4 (1280x720, CRF 18; 2-pass to 15 MB
-only if that exceeds 16 MB) and mfd_v2_flow_poster.png; with --only it writes HUD test frames hud_NNNN.png instead.
+Writes mfd_flow.mp4 (H.264, 1920x1080, 30 fps); with --only it writes HUD test frames hud_NNNN.png instead.
 Needs ffmpeg on the PATH.
 """
 import json
@@ -265,7 +264,7 @@ CAPTIONS = [
     (23.4, 26.2, "First reading after 86 min: sweat now covers both electrodes (41 \u00b5L of sweat collected)."),
     (26.2, 28.6, "More sweat keeps coming. It leaves through a vent in the lid into the absorbent pad, so fresh sweat "
                  "keeps passing the electrodes."),
-    (28.6, 34.0, "At 2 h the sweat becomes saltier (sodium 50 \u2192 80 mM). Fresh sweat washes out the old; the "
+    (28.6, 37.8, "At 2 h the sweat becomes saltier (sodium 50 \u2192 80 mM). Fresh sweat washes out the old; the "
                  "electrodes show 90 % of the change 3 h later."),
 ]
 
@@ -287,8 +286,8 @@ def draw_title(d, tau):
     a = window(tau, 0.3, 4.1, 0.7)
     if a <= 0:
         return
-    s1 = "How sweat flows through the V2 sodium-sensor patch"
-    s2 = "Version for the Original Prusa SL1 resin printer: 30 mm disc on the skin, 12 mm lid with two electrodes"
+    s1 = "How sweat flows through the sodium-sensor patch"
+    s2 = "30 mm disc on the skin, 12 mm lid with two electrodes"
     s3 = "Computer simulation of typical sweating: 1 nL per gland per minute, 150 glands per cm\u00b2"
     w = max(d.textlength(s1, font=F_TITLE), d.textlength(s2, font=F_SUB)) + 96
     y0 = 790
@@ -296,49 +295,6 @@ def draw_title(d, tau):
     text(d, (W / 2, y0 + 56), s1, F_TITLE, INK, a, anchor="mm")
     text(d, (W / 2, y0 + 126), s2, F_SUB, INK, a, anchor="mm")
     text(d, (W / 2, y0 + 172), s3, F_SUB, INK2, a, anchor="mm")
-
-
-CARD = [  # exactly as in V2/CHANGES.txt
-    ("Sweat glands under the patch whose sweat is caught", "18 %", "49 %"),
-    ("Time to first reading (dry patch until the electrodes are covered)", "199 min", "86 min"),
-    ("Response time: time until 90 % of a step change in sweat sodium shows up at the electrodes", "434 min",
-     "180 min"),
-]
-
-
-def draw_card(img, tau):
-    a = smooth(34.2, 35.0, tau)
-    if a <= 0:
-        return img
-    img = Image.blend(img, Image.new("RGB", img.size, (8, 9, 11)), 0.62 * a)
-    d = ImageDraw.Draw(img, "RGBA")
-    x0, x1, y0 = 290, 1630, 150
-    panel(d, (x0, y0, x1, y0 + 760), 0.8 * a)
-    text(d, (W / 2, y0 + 46), "V1 compared with V2 for the SL1", F_TITLE, INK, a, anchor="mt")
-    text(d, (W / 2, y0 + 122), "same simulation code and the same assumptions for both designs", F_SUB, INK2, a,
-         anchor="mt")
-    c1, c2 = x0 + 930, x0 + 1170
-    y = y0 + 210
-    text(d, (c1, y), "V1 (as built)", F_CARDH, INK2, a, anchor="ma")
-    text(d, (c2, y), "V2 for the SL1", F_CARDH, BLUE, a, anchor="ma")
-    y += 52
-    for name, v1, v2 in CARD:
-        d.line((x0 + 50, y, x1 - 50, y), fill=rgba((70, 76, 86), a), width=1)
-        lines = wrap(d, name, F_CARD, 720)
-        hgt = 38 * len(lines)
-        for i, line in enumerate(lines):
-            text(d, (x0 + 60, y + 26 + 38 * i), line, F_CARD, INK, a)
-        ym = y + 26 + hgt / 2 - 4
-        text(d, (c1, ym), v1, F_CARDV, INK2, a, anchor="mm")
-        text(d, (c2, ym), v2, F_CARDV, BLUE, a, anchor="mm")
-        text(d, ((c1 + c2) / 2, ym), "\u2192", F_CARDV, INK3, a, anchor="mm")
-        y += hgt + 52
-    d.line((x0 + 50, y, x1 - 50, y), fill=rgba((70, 76, 86), a), width=1)
-    foot = ("Typical sweating: 1 nL per gland per minute, 150 glands per cm\u00b2. Computer simulation; flow lines "
-            "and droplet shapes in the video are schematic.")
-    for i, line in enumerate(wrap(d, foot, F_SMALL, x1 - x0 - 120)):
-        text(d, (x0 + 60, y + 28 + 30 * i), line, F_SMALL, INK2, a)
-    return img
 
 
 VIGNETTE = None
@@ -368,14 +324,14 @@ def frame(f, frames_dir):
     img = base(f, frames_dir)
     d = ImageDraw.Draw(img, "RGBA")
     draw_title(d, tau)
-    draw_tag(d, window(tau, 0.3, 34.6, 0.6))
-    hud = window(tau, 4.0, 34.2, 0.6)
+    draw_tag(d, window(tau, 0.3, NF / FPS - 0.2, 0.6))
+    hud = window(tau, 4.0, NF / FPS - 0.2, 0.6)
     if hud > 0:
         draw_clock(d, f, hud)
         draw_fill(d, f, hud)
         draw_na(d, f, hud * smooth(19.6, 20.2, tau), smooth(TAU_CON - 0.2, TAU_CON + 0.6, tau))
         draw_caption(d, tau)
-    return draw_card(img, tau)
+    return img
 
 
 def ffmpeg(args):
@@ -390,34 +346,17 @@ def main():
         for f in [int(x) for x in a[a.index("--only") + 1].split(",")]:
             frame(f, frames_dir).save(os.path.join(out, f"hud_{f:04d}.png"))
         return
-    mp4 = os.path.join(out, "mfd_v2_flow.mp4")
+    mp4 = os.path.join(out, "mfd_flow.mp4")
     p = subprocess.Popen(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf",
                           "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], stdin=subprocess.PIPE)
     for f in range(NF):
         img = frame(f, frames_dir)
-        if f == POSTER_FRAME:
-            img.save(os.path.join(out, "mfd_v2_flow_poster.png"))
         p.stdin.write(img.tobytes())
     p.stdin.close()
     if p.wait():
         raise SystemExit("ffmpeg failed")
-    wa = os.path.join(out, "mfd_v2_flow_whatsapp.mp4")
-    common = ["-i", mp4, "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "slow",
-              "-pix_fmt", "yuv420p", "-an"]
-    ffmpeg(common + ["-crf", "18", "-movflags", "+faststart", wa])
-    if os.path.getsize(wa) > WA_LIMIT:
-        tmp = tempfile.mkdtemp()
-        try:
-            kbps = int(WA_TARGET * 8 / (NF / FPS) / 1000)
-            two = common + ["-b:v", f"{kbps}k", "-passlogfile", os.path.join(tmp, "pass")]
-            ffmpeg(two + ["-pass", "1", "-f", "null", os.devnull])
-            ffmpeg(two + ["-pass", "2", "-movflags", "+faststart", wa])
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
-    for fn in (mp4, wa):
-        print(fn, f"{os.path.getsize(fn) / 1e6:.2f} MB")
-
+    print(mp4, f"{os.path.getsize(mp4) / 1e6:.2f} MB")
 
 if __name__ == "__main__":
     main()
