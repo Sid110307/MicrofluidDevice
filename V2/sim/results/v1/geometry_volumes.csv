@@ -1,7 +1,0 @@
-element,count,V_unit_uL,V_unit_CAD_uL,V_total_uL,length_mm,A_resin_unit_mm2,A_skin_open_unit_mm2,A_skin_open_total_mm2
-"groove (half-round, skin-sealed)",40,0.400661,0.400667,16.0264,8.32878,4.63189,2.82625,113.05
-"inner channel (circular, 35.5 deg)",40,0.100644,0.100626,4.02575,1.04607,1.15022,0,0
-outer connector (half-round arc),1,0.949151,0.949151,0.949151,20.0277,11.0108,6.88718,6.88718
-reservoir (D7.5 x 0.525),1,23.1938,23.1938,23.1938,0.525,35.9172,0,0
-electrode recess (D4.5 x 0.05),1,0.795216,0.795216,0.795216,0.05,16.6112,0,0
-"electrode pipes (D1.05, x2; not in sweat path)",2,1.4909,1.49085,2.9818,nan,nan,0,0

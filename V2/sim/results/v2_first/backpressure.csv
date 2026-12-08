@@ -1,6 +1,0 @@
-source,P_Pa,q_over_q0,q_over_q0_if_Ps_40kPa
-viscous network (max node),0.209674,0.999921,0.999995
-capillary resistance of groove (if Pc<0),0,1,1
-burst at inner-channel exit,692.82,0.738558,0.982679
-"hydrostatic, device vertical (r_out)",136.612,0.948448,0.996585
-"sealed reservoir, 10% air compression",11258.3,0,0.718542

@@ -1,8 +1,0 @@
-method,R_per_m_Pa_s_m4,ratio_to_exact
-FEM half-disc (exact),1.07498e+13,1
-series solution half-disc,1.07498e+13,1
-Shah&London fRe=15.767,1.07499e+13,1.00001
-"fRe=16 with half-disc A, Dh",1.09087e+13,1.01479
-circle of equal area,8.14534e+12,0.757722
-circle of equal Dh,1.46097e+13,1.35907
-full circle radius a,2.03633e+12,0.189431

@@ -1,9 +1,0 @@
-quantity,analytic,CAD,rel_diff
-reservoir volume,23.1938,23.1938,-3.33067e-16
-electrode recess volume,0.795216,0.795216,4.90425e-09
-"groove volume (each, net of support pad)",0.400661,0.400667,-1.31931e-05
-inner channel volume (each),0.100644,0.100626,0.000176563
-connector volume,0.949151,0.949151,3.37423e-07
-skin-open area [mm2],119.937,119.952,-0.000122822
-groove pitch [deg],6.92308,6.92308,4.44089e-16
-empty sector between groove 40 and 1 [deg],90,90.0247,-0.000274041
